@@ -9,7 +9,6 @@ import 'package:spendra/core/router/route_names.dart';
 import 'package:spendra/core/theme/app_theme.dart';
 import 'package:spendra/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:spendra/features/settings/domain/entities/app_settings.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,16 +20,9 @@ void main() async {
   try {
     final isar = await bootstrap();
     final settings = await SettingsRepositoryImpl(isar).get();
-    final currentUser = Supabase.instance.client.auth.currentUser;
-
-    final String initialLocation;
-    if (currentUser == null) {
-      initialLocation = settings.isFirstLaunch
-          ? RouteNames.onboarding
-          : RouteNames.signup;
-    } else {
-      initialLocation = RouteNames.dashboard;
-    }
+    final initialLocation = settings.isFirstLaunch
+        ? RouteNames.onboarding
+        : RouteNames.dashboard;
     final router = createAppRouter(initialLocation: initialLocation);
 
     runApp(
@@ -104,10 +96,7 @@ class _OwlyAppState extends ConsumerState<OwlyApp> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      // Auto-sync pending offline transactions when user returns to the app
-      ref.read(authControllerProvider.notifier).syncData();
-    }
+    // Reserved for future app lifecycle handling.
   }
 
   @override

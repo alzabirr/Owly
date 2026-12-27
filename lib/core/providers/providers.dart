@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:spendra/core/database/isar_provider.dart';
 import 'package:spendra/features/category/data/repositories/category_repository_impl.dart';
 import 'package:spendra/features/category/domain/entities/category.dart';
@@ -13,60 +12,26 @@ import 'package:spendra/features/budget/domain/repositories/budget_repository.da
 import 'package:spendra/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:spendra/features/settings/domain/entities/app_settings.dart';
 import 'package:spendra/features/settings/domain/repositories/settings_repository.dart';
-import 'package:spendra/core/sync/supabase_sync_service.dart';
-import 'package:spendra/features/auth/domain/repositories/auth_repository.dart';
-import 'package:spendra/features/auth/data/repositories/auth_repository_impl.dart';
-import 'package:spendra/features/auth/presentation/controllers/auth_controller.dart';
-import 'package:spendra/features/auth/domain/entities/app_user.dart';
-
-// ── Supabase & Sync Providers ────────────────────────────────────────────────
-
-final supabaseClientProvider = Provider<SupabaseClient>((ref) {
-  return Supabase.instance.client;
-});
-
-final supabaseSyncServiceProvider = Provider<SupabaseSyncService>((ref) {
-  return SupabaseSyncService(ref.watch(supabaseClientProvider));
-});
-
-// ── Auth Providers ───────────────────────────────────────────────────────────
-
-final authRepositoryProvider = Provider<AuthRepository>((ref) {
-  return AuthRepositoryImpl(ref.watch(supabaseClientProvider));
-});
-
-final authStateStreamProvider = StreamProvider<AppUser?>((ref) {
-  return ref.watch(authRepositoryProvider).authStateChanges();
-});
-
-final authControllerProvider = NotifierProvider<AuthController, AppAuthState>(
-  AuthController.new,
-);
-
 // ── Repository Providers ─────────────────────────────────────────────────────
 
 final categoryRepositoryProvider = Provider<CategoryRepository>((ref) {
   final isar = ref.watch(isarProvider);
-  final syncService = ref.watch(supabaseSyncServiceProvider);
-  return CategoryRepositoryImpl(isar, syncService);
+  return CategoryRepositoryImpl(isar);
 });
 
 final expenseRepositoryProvider = Provider<ExpenseRepository>((ref) {
   final isar = ref.watch(isarProvider);
-  final syncService = ref.watch(supabaseSyncServiceProvider);
-  return ExpenseRepositoryImpl(isar, syncService);
+  return ExpenseRepositoryImpl(isar);
 });
 
 final budgetRepositoryProvider = Provider<BudgetRepository>((ref) {
   final isar = ref.watch(isarProvider);
-  final syncService = ref.watch(supabaseSyncServiceProvider);
-  return BudgetRepositoryImpl(isar, syncService);
+  return BudgetRepositoryImpl(isar);
 });
 
 final settingsRepositoryProvider = Provider<SettingsRepository>((ref) {
   final isar = ref.watch(isarProvider);
-  final syncService = ref.watch(supabaseSyncServiceProvider);
-  return SettingsRepositoryImpl(isar, syncService);
+  return SettingsRepositoryImpl(isar);
 });
 
 // ── Settings Providers ───────────────────────────────────────────────────────

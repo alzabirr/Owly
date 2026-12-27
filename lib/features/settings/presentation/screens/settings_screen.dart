@@ -27,8 +27,7 @@ class SettingsScreen extends ConsumerWidget {
     final textSecondary = isDark
         ? AppColors.darkTextSecondary
         : AppColors.lightTextSecondary;
-    final authState = ref.watch(authControllerProvider);
-    final user = authState.user;
+    const dynamic user = null;
 
     return Scaffold(
       body: SafeArea(
@@ -70,9 +69,7 @@ class SettingsScreen extends ConsumerWidget {
                   child: Column(
                     children: [
                       InkWell(
-                        onTap: () => user != null
-                            ? context.push(RouteNames.userProfile)
-                            : context.push(RouteNames.signup),
+                        onTap: null,
                         borderRadius: AppRadii.lgRadius,
                         child: Padding(
                           padding: const EdgeInsets.all(AppSpacing.base),
@@ -238,7 +235,7 @@ class SettingsScreen extends ConsumerWidget {
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            'Create Account',
+                                            'Local Storage',
                                             style: theme.textTheme.titleMedium
                                                 ?.copyWith(
                                                   fontWeight: FontWeight.bold,
@@ -246,7 +243,7 @@ class SettingsScreen extends ConsumerWidget {
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
-                                            'Sign up to backup & sync your data',
+                                            'Your data stays on this device',
                                             style: theme.textTheme.bodySmall
                                                 ?.copyWith(
                                                   color: textSecondary,
@@ -270,7 +267,7 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ),
 
-            // ── Account Section (Only shown when not logged in) ────
+            // ── Storage Mode ────────────────────────────────────────
             if (user == null) ...[
               SliverToBoxAdapter(
                 child: Padding(
@@ -302,9 +299,9 @@ class SettingsScreen extends ConsumerWidget {
                     ),
                     child: _SettingsTile(
                       icon: Icons.person_add_rounded,
-                      title: 'Create Account / Sign In',
-                      subtitle: 'Sync your data to cloud',
-                      onTap: () => context.push(RouteNames.signup),
+                      title: 'Offline Mode',
+                      subtitle: 'Data is stored locally',
+                      onTap: null,
                     ),
                   ),
                 ),

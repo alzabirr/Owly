@@ -40,7 +40,6 @@ dependencies:
   uuid: ^4.7.0
   # v12+ requires iOS 14; keep the app's existing iOS 13 deployment target.
   file_picker: ^11.0.2
-  supabase_flutter: ^2.18.6
   # 7.3.2 requires dbus 0.8, which conflicts with file_picker 11's dbus 0.7 constraint.
   connectivity_plus: ^7.3.1
 
