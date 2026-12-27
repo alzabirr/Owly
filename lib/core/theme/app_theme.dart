@@ -1,5 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+
 import 'app_colors.dart';
 import 'app_typography.dart';
 import 'app_radii.dart';
@@ -13,10 +14,12 @@ abstract final class AppTheme {
     final isDark = brightness == Brightness.dark;
     final bg = isDark ? AppColors.darkBackground : AppColors.lightBackground;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textPrimary =
-        isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textPrimary = isDark
+        ? AppColors.darkTextPrimary
+        : AppColors.lightTextPrimary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
     final divider = isDark ? AppColors.darkDivider : AppColors.lightDivider;
 
     final colorScheme = ColorScheme(
@@ -61,9 +64,7 @@ abstract final class AppTheme {
         color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: AppRadii.lgRadius,
-        ),
+        shape: RoundedRectangleBorder(borderRadius: AppRadii.lgRadius),
       ),
 
       // Input
@@ -108,11 +109,7 @@ abstract final class AppTheme {
       ),
 
       // Divider
-      dividerTheme: DividerThemeData(
-        color: divider,
-        thickness: 1,
-        space: 1,
-      ),
+      dividerTheme: DividerThemeData(color: divider, thickness: 1, space: 1),
 
       // ListTile
       listTileTheme: ListTileThemeData(
@@ -125,9 +122,7 @@ abstract final class AppTheme {
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: surface,
         modalBackgroundColor: surface,
-        shape: const RoundedRectangleBorder(
-          borderRadius: AppRadii.sheetRadius,
-        ),
+        shape: const RoundedRectangleBorder(borderRadius: AppRadii.sheetRadius),
         showDragHandle: false,
         elevation: 0,
         modalElevation: 0,

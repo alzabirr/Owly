@@ -1,6 +1,6 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
-// ignore_for_file: type=lint
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
 part of 'budget.dart';
@@ -9,248 +9,292 @@ part of 'budget.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
 /// @nodoc
 mixin _$Budget {
-  String get id => throw _privateConstructorUsedError;
-  double get amount => throw _privateConstructorUsedError;
-  DateTime get periodStart => throw _privateConstructorUsedError;
-  String? get categoryId =>
-      throw _privateConstructorUsedError; // null = overall budget
-  BudgetPeriod get periodType => throw _privateConstructorUsedError;
-  List<int> get alertThresholds => throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
-  $BudgetCopyWith<Budget> get copyWith => throw _privateConstructorUsedError;
+ String get id; double get amount; DateTime get periodStart; String? get categoryId; BudgetPeriod get periodType; List<int> get alertThresholds;
+/// Create a copy of Budget
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BudgetCopyWith<Budget> get copyWith => _$BudgetCopyWithImpl<Budget>(this as Budget, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as Budget;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Budget&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.amount, _this.amount) || other.amount == _this.amount)&&(identical(other.periodStart, _this.periodStart) || other.periodStart == _this.periodStart)&&(identical(other.categoryId, _this.categoryId) || other.categoryId == _this.categoryId)&&(identical(other.periodType, _this.periodType) || other.periodType == _this.periodType)&&const DeepCollectionEquality().equals(other.alertThresholds, _this.alertThresholds));
+}
+
+
+@override
+int get hashCode {
+  final _this = this as Budget;
+  return Object.hash(runtimeType,_this.id,_this.amount,_this.periodStart,_this.categoryId,_this.periodType,const DeepCollectionEquality().hash(_this.alertThresholds));
+}
+
+@override
+String toString() {
+  final _this = this as Budget;
+  return 'Budget(id: ${_this.id}, amount: ${_this.amount}, periodStart: ${_this.periodStart}, categoryId: ${_this.categoryId}, periodType: ${_this.periodType}, alertThresholds: ${_this.alertThresholds})';
+}
+
+
 }
 
 /// @nodoc
-abstract class $BudgetCopyWith<$Res> {
-  factory $BudgetCopyWith(Budget value, $Res Function(Budget) then) =
-      _$BudgetCopyWithImpl<$Res, Budget>;
-  @useResult
-  $Res call(
-      {String id,
-      double amount,
-      DateTime periodStart,
-      String? categoryId,
-      BudgetPeriod periodType,
-      List<int> alertThresholds});
-}
+abstract mixin class $BudgetCopyWith<$Res>  {
+  factory $BudgetCopyWith(Budget value, $Res Function(Budget) _then) = _$BudgetCopyWithImpl;
+@useResult
+$Res call({
+ String id, double amount, DateTime periodStart, String? categoryId, BudgetPeriod periodType, List<int> alertThresholds
+});
 
+
+
+
+}
 /// @nodoc
-class _$BudgetCopyWithImpl<$Res, $Val extends Budget>
+class _$BudgetCopyWithImpl<$Res>
     implements $BudgetCopyWith<$Res> {
-  _$BudgetCopyWithImpl(this._value, this._then);
+  _$BudgetCopyWithImpl(this._self, this._then);
 
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
+  final Budget _self;
+  final $Res Function(Budget) _then;
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? amount = null,
-    Object? periodStart = null,
-    Object? categoryId = freezed,
-    Object? periodType = null,
-    Object? alertThresholds = null,
-  }) {
-    return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      amount: null == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as double,
-      periodStart: null == periodStart
-          ? _value.periodStart
-          : periodStart // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      categoryId: freezed == categoryId
-          ? _value.categoryId
-          : categoryId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      periodType: null == periodType
-          ? _value.periodType
-          : periodType // ignore: cast_nullable_to_non_nullable
-              as BudgetPeriod,
-      alertThresholds: null == alertThresholds
-          ? _value.alertThresholds
-          : alertThresholds // ignore: cast_nullable_to_non_nullable
-              as List<int>,
-    ) as $Val);
-  }
+/// Create a copy of Budget
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? amount = null,Object? periodStart = null,Object? categoryId = freezed,Object? periodType = null,Object? alertThresholds = null,}) {
+  return _then(Budget(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as double,periodStart: null == periodStart ? _self.periodStart : periodStart // ignore: cast_nullable_to_non_nullable
+as DateTime,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as String?,periodType: null == periodType ? _self.periodType : periodType // ignore: cast_nullable_to_non_nullable
+as BudgetPeriod,alertThresholds: null == alertThresholds ? _self.alertThresholds : alertThresholds // ignore: cast_nullable_to_non_nullable
+as List<int>,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [Budget].
+extension BudgetPatterns on Budget {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Budget value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Budget() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Budget value)  $default,){
+final _that = this;
+switch (_that) {
+case _Budget():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Budget value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Budget() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  double amount,  DateTime periodStart,  String? categoryId,  BudgetPeriod periodType,  List<int> alertThresholds)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Budget() when $default != null:
+return $default(_that.id,_that.amount,_that.periodStart,_that.categoryId,_that.periodType,_that.alertThresholds);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  double amount,  DateTime periodStart,  String? categoryId,  BudgetPeriod periodType,  List<int> alertThresholds)  $default,) {final _that = this;
+switch (_that) {
+case _Budget():
+return $default(_that.id,_that.amount,_that.periodStart,_that.categoryId,_that.periodType,_that.alertThresholds);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  double amount,  DateTime periodStart,  String? categoryId,  BudgetPeriod periodType,  List<int> alertThresholds)?  $default,) {final _that = this;
+switch (_that) {
+case _Budget() when $default != null:
+return $default(_that.id,_that.amount,_that.periodStart,_that.categoryId,_that.periodType,_that.alertThresholds);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
-abstract class _$$BudgetImplCopyWith<$Res> implements $BudgetCopyWith<$Res> {
-  factory _$$BudgetImplCopyWith(
-          _$BudgetImpl value, $Res Function(_$BudgetImpl) then) =
-      __$$BudgetImplCopyWithImpl<$Res>;
-  @override
-  @useResult
-  $Res call(
-      {String id,
-      double amount,
-      DateTime periodStart,
-      String? categoryId,
-      BudgetPeriod periodType,
-      List<int> alertThresholds});
+
+
+class _Budget extends Budget {
+  const _Budget({required this.id, required this.amount, required this.periodStart, this.categoryId, this.periodType = BudgetPeriod.monthly,  List<int> alertThresholds = const [80, 100]}): _alertThresholds = alertThresholds,super._();
+  
+
+@override final  String id;
+@override final  double amount;
+@override final  DateTime periodStart;
+@override final  String? categoryId;
+@override@JsonKey() final  BudgetPeriod periodType;
+ final  List<int> _alertThresholds;
+@override@JsonKey() List<int> get alertThresholds {
+  if (_alertThresholds is EqualUnmodifiableListView) return _alertThresholds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_alertThresholds);
 }
 
-/// @nodoc
-class __$$BudgetImplCopyWithImpl<$Res>
-    extends _$BudgetCopyWithImpl<$Res, _$BudgetImpl>
-    implements _$$BudgetImplCopyWith<$Res> {
-  __$$BudgetImplCopyWithImpl(
-      _$BudgetImpl _value, $Res Function(_$BudgetImpl) _then)
-      : super(_value, _then);
 
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? id = null,
-    Object? amount = null,
-    Object? periodStart = null,
-    Object? categoryId = freezed,
-    Object? periodType = null,
-    Object? alertThresholds = null,
-  }) {
-    return _then(_$BudgetImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as String,
-      amount: null == amount
-          ? _value.amount
-          : amount // ignore: cast_nullable_to_non_nullable
-              as double,
-      periodStart: null == periodStart
-          ? _value.periodStart
-          : periodStart // ignore: cast_nullable_to_non_nullable
-              as DateTime,
-      categoryId: freezed == categoryId
-          ? _value.categoryId
-          : categoryId // ignore: cast_nullable_to_non_nullable
-              as String?,
-      periodType: null == periodType
-          ? _value.periodType
-          : periodType // ignore: cast_nullable_to_non_nullable
-              as BudgetPeriod,
-      alertThresholds: null == alertThresholds
-          ? _value._alertThresholds
-          : alertThresholds // ignore: cast_nullable_to_non_nullable
-              as List<int>,
-    ));
-  }
+/// Create a copy of Budget
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$BudgetCopyWith<_Budget> get copyWith => __$BudgetCopyWithImpl<_Budget>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Budget&&(identical(other.id, id) || other.id == id)&&(identical(other.amount, amount) || other.amount == amount)&&(identical(other.periodStart, periodStart) || other.periodStart == periodStart)&&(identical(other.categoryId, categoryId) || other.categoryId == categoryId)&&(identical(other.periodType, periodType) || other.periodType == periodType)&&const DeepCollectionEquality().equals(other.alertThresholds, _alertThresholds));
 }
 
-/// @nodoc
 
-class _$BudgetImpl extends _Budget {
-  const _$BudgetImpl(
-      {required this.id,
-      required this.amount,
-      required this.periodStart,
-      this.categoryId,
-      this.periodType = BudgetPeriod.monthly,
-      final List<int> alertThresholds = const [80, 100]})
-      : _alertThresholds = alertThresholds,
-        super._();
+@override
+int get hashCode {
+    return Object.hash(runtimeType,id,amount,periodStart,categoryId,periodType,const DeepCollectionEquality().hash(_alertThresholds));
+}
 
-  @override
-  final String id;
-  @override
-  final double amount;
-  @override
-  final DateTime periodStart;
-  @override
-  final String? categoryId;
-// null = overall budget
-  @override
-  @JsonKey()
-  final BudgetPeriod periodType;
-  final List<int> _alertThresholds;
-  @override
-  @JsonKey()
-  List<int> get alertThresholds {
-    if (_alertThresholds is EqualUnmodifiableListView) return _alertThresholds;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(_alertThresholds);
-  }
-
-  @override
-  String toString() {
+@override
+String toString() {
     return 'Budget(id: $id, amount: $amount, periodStart: $periodStart, categoryId: $categoryId, periodType: $periodType, alertThresholds: $alertThresholds)';
-  }
-
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _$BudgetImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.amount, amount) || other.amount == amount) &&
-            (identical(other.periodStart, periodStart) ||
-                other.periodStart == periodStart) &&
-            (identical(other.categoryId, categoryId) ||
-                other.categoryId == categoryId) &&
-            (identical(other.periodType, periodType) ||
-                other.periodType == periodType) &&
-            const DeepCollectionEquality()
-                .equals(other._alertThresholds, _alertThresholds));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      amount,
-      periodStart,
-      categoryId,
-      periodType,
-      const DeepCollectionEquality().hash(_alertThresholds));
-
-  @JsonKey(ignore: true)
-  @override
-  @pragma('vm:prefer-inline')
-  _$$BudgetImplCopyWith<_$BudgetImpl> get copyWith =>
-      __$$BudgetImplCopyWithImpl<_$BudgetImpl>(this, _$identity);
 }
 
-abstract class _Budget extends Budget {
-  const factory _Budget(
-      {required final String id,
-      required final double amount,
-      required final DateTime periodStart,
-      final String? categoryId,
-      final BudgetPeriod periodType,
-      final List<int> alertThresholds}) = _$BudgetImpl;
-  const _Budget._() : super._();
 
-  @override
-  String get id;
-  @override
-  double get amount;
-  @override
-  DateTime get periodStart;
-  @override
-  String? get categoryId;
-  @override // null = overall budget
-  BudgetPeriod get periodType;
-  @override
-  List<int> get alertThresholds;
-  @override
-  @JsonKey(ignore: true)
-  _$$BudgetImplCopyWith<_$BudgetImpl> get copyWith =>
-      throw _privateConstructorUsedError;
 }
+
+/// @nodoc
+abstract mixin class _$BudgetCopyWith<$Res> implements $BudgetCopyWith<$Res> {
+  factory _$BudgetCopyWith(_Budget value, $Res Function(_Budget) _then) = __$BudgetCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, double amount, DateTime periodStart, String? categoryId, BudgetPeriod periodType, List<int> alertThresholds
+});
+
+
+
+
+}
+/// @nodoc
+class __$BudgetCopyWithImpl<$Res>
+    implements _$BudgetCopyWith<$Res> {
+  __$BudgetCopyWithImpl(this._self, this._then);
+
+  final _Budget _self;
+  final $Res Function(_Budget) _then;
+
+/// Create a copy of Budget
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? amount = null,Object? periodStart = null,Object? categoryId = freezed,Object? periodType = null,Object? alertThresholds = null,}) {
+  return _then(_Budget(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,amount: null == amount ? _self.amount : amount // ignore: cast_nullable_to_non_nullable
+as double,periodStart: null == periodStart ? _self.periodStart : periodStart // ignore: cast_nullable_to_non_nullable
+as DateTime,categoryId: freezed == categoryId ? _self.categoryId : categoryId // ignore: cast_nullable_to_non_nullable
+as String?,periodType: null == periodType ? _self.periodType : periodType // ignore: cast_nullable_to_non_nullable
+as BudgetPeriod,alertThresholds: null == alertThresholds ? _self._alertThresholds : alertThresholds // ignore: cast_nullable_to_non_nullable
+as List<int>,
+  ));
+}
+
+
+}
+
+// dart format on

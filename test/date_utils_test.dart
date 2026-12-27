@@ -41,9 +41,22 @@ void main() {
 
       expect(AppDateUtils.isWithinRange(start, start, end), isTrue);
       expect(AppDateUtils.isWithinRange(end, start, end), isTrue);
-      expect(AppDateUtils.isWithinRange(DateTime(2026, 8, 15, 12, 0), start, end), isTrue);
-      expect(AppDateUtils.isWithinRange(DateTime(2026, 7, 31, 23, 59, 59), start, end), isFalse);
-      expect(AppDateUtils.isWithinRange(DateTime(2026, 9, 1, 0, 0, 0), start, end), isFalse);
+      expect(
+        AppDateUtils.isWithinRange(DateTime(2026, 8, 15, 12, 0), start, end),
+        isTrue,
+      );
+      expect(
+        AppDateUtils.isWithinRange(
+          DateTime(2026, 7, 31, 23, 59, 59),
+          start,
+          end,
+        ),
+        isFalse,
+      );
+      expect(
+        AppDateUtils.isWithinRange(DateTime(2026, 9, 1, 0, 0, 0), start, end),
+        isFalse,
+      );
     });
 
     test('monthRange returns valid boundaries for n months ago', () {

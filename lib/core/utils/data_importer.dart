@@ -1,8 +1,9 @@
 import 'dart:convert';
-import 'dart:io';
+
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:intl/intl.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:uuid/uuid.dart';
 import 'package:spendra/features/category/domain/entities/category.dart';
 import 'package:spendra/features/expense/data/models/expense_isar_model.dart';
@@ -41,15 +42,17 @@ abstract final class DataImporter {
     try {
       FilePickerResult? pickResult;
       try {
-        pickResult = await FilePicker.platform.pickFiles(
+        pickResult = await FilePicker.pickFiles(
           type: FileType.custom,
           allowedExtensions: ['csv', 'txt'],
+          allowMultiple: false,
           withData: true,
         );
-      } catch (_) {
+      } on PlatformException {
         // Fallback for devices where custom mime filter fails
-        pickResult = await FilePicker.platform.pickFiles(
+        pickResult = await FilePicker.pickFiles(
           type: FileType.any,
+          allowMultiple: false,
           withData: true,
         );
       }
@@ -58,27 +61,19 @@ abstract final class DataImporter {
         return const ImportResult(importedCount: 0, cancelled: true);
       }
 
-      final fileInfo = pickResult.files.single;
-      String csvString;
-
-      if (fileInfo.bytes != null) {
-        try {
-          csvString = utf8.decode(fileInfo.bytes!);
-        } catch (_) {
-          csvString = latin1.decode(fileInfo.bytes!);
-        }
-      } else if (fileInfo.path != null) {
-        final file = File(fileInfo.path!);
-        try {
-          csvString = await file.readAsString(encoding: utf8);
-        } catch (_) {
-          csvString = await file.readAsString(encoding: latin1);
-        }
-      } else {
+      final fileBytes = pickResult.files.single.bytes;
+      if (fileBytes == null) {
         return const ImportResult(
           importedCount: 0,
           errorMessage: 'Could not read selected file.',
         );
+      }
+
+      late final String csvString;
+      try {
+        csvString = utf8.decode(fileBytes);
+      } on FormatException {
+        csvString = latin1.decode(fileBytes);
       }
 
       return await importFromCsvString(
@@ -155,8 +150,10 @@ abstract final class DataImporter {
       if (isHeader) {
         startIndex = 1;
         for (var i = 0; i < headerRow.length; i++) {
-          final colName =
-              headerRow[i].toLowerCase().replaceAll(RegExp(r'[^a-z]'), '');
+          final colName = headerRow[i].toLowerCase().replaceAll(
+            RegExp(r'[^a-z]'),
+            '',
+          );
           if (colName == 'id' || colName == 'uuid') {
             idCol = i;
           } else if (colName.contains('date') || colName.contains('time')) {
@@ -225,13 +222,13 @@ abstract final class DataImporter {
         if (row.isEmpty) continue;
 
         try {
-          final uuidVal = (idCol >= 0 &&
-                  idCol < row.length &&
-                  row[idCol].trim().isNotEmpty)
+          final uuidVal =
+              (idCol >= 0 && idCol < row.length && row[idCol].trim().isNotEmpty)
               ? row[idCol].trim()
               : _uuid.v4();
 
-          final titleVal = (titleCol >= 0 &&
+          final titleVal =
+              (titleCol >= 0 &&
                   titleCol < row.length &&
                   row[titleCol].trim().isNotEmpty)
               ? row[titleCol].trim()
@@ -304,12 +301,14 @@ abstract final class DataImporter {
           }
 
           // Merchant & Note
-          final merchantVal = (merchantCol >= 0 &&
+          final merchantVal =
+              (merchantCol >= 0 &&
                   merchantCol < row.length &&
                   row[merchantCol].trim().isNotEmpty)
               ? row[merchantCol].trim()
               : null;
-          final noteVal = (noteCol >= 0 &&
+          final noteVal =
+              (noteCol >= 0 &&
                   noteCol < row.length &&
                   row[noteCol].trim().isNotEmpty)
               ? row[noteCol].trim()

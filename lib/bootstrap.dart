@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:isar/isar.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:isar_community/isar.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:spendra/core/config/supabase_config.dart';
 import 'package:spendra/core/database/database_seeder.dart';
@@ -14,7 +14,7 @@ Future<Isar> bootstrap() async {
   // Initialize Supabase
   await Supabase.initialize(
     url: SupabaseConfig.url,
-    anonKey: SupabaseConfig.anonKey,
+    publishableKey: SupabaseConfig.publishableKey,
   );
 
   final isar = await openIsar();
@@ -27,4 +27,3 @@ Future<Isar> bootstrap() async {
 
   return isar;
 }
-

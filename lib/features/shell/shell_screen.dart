@@ -1,6 +1,7 @@
 import 'dart:ui';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/core/router/route_names.dart';
@@ -123,7 +124,10 @@ class ShellScreen extends StatelessWidget {
                   filter: ImageFilter.blur(sigmaX: 28, sigmaY: 28),
                   child: Container(
                     height: 66,
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 5),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 5,
+                    ),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(38),
                       gradient: LinearGradient(
@@ -190,8 +194,8 @@ class ShellScreen extends StatelessWidget {
                                     color: isSelected
                                         ? AppColors.coral
                                         : (isDark
-                                            ? AppColors.darkTextSecondary
-                                            : AppColors.lightTextSecondary),
+                                              ? AppColors.darkTextSecondary
+                                              : AppColors.lightTextSecondary),
                                   ),
                                   const SizedBox(height: 3),
                                   AnimatedDefaultTextStyle(
@@ -205,8 +209,8 @@ class ShellScreen extends StatelessWidget {
                                       color: isSelected
                                           ? AppColors.coral
                                           : (isDark
-                                              ? AppColors.darkTextSecondary
-                                              : AppColors.lightTextSecondary),
+                                                ? AppColors.darkTextSecondary
+                                                : AppColors.lightTextSecondary),
                                       letterSpacing: -0.2,
                                     ),
                                     child: Text(

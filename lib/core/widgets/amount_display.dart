@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendra/core/theme/app_colors.dart';
 import 'package:spendra/core/theme/app_spacing.dart';
 import 'package:spendra/core/utils/currency_formatter.dart';
@@ -34,16 +34,11 @@ class _AmountDisplayState extends State<AmountDisplay>
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: widget.duration,
-    );
+    _controller = AnimationController(vsync: this, duration: widget.duration);
     _animation = Tween<double>(
       begin: 0,
       end: widget.amount,
-    ).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-    );
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
     _controller.forward();
   }
 
@@ -52,12 +47,10 @@ class _AmountDisplayState extends State<AmountDisplay>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.amount != widget.amount) {
       _previousAmount = _animation.value;
-      _animation = Tween<double>(
-        begin: _previousAmount,
-        end: widget.amount,
-      ).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-      );
+      _animation = Tween<double>(begin: _previousAmount, end: widget.amount)
+          .animate(
+            CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
+          );
       _controller
         ..reset()
         ..forward();
@@ -103,10 +96,9 @@ class _AmountDisplayState extends State<AmountDisplay>
               child: Text(
                 widget.symbol,
                 style: effectiveStyle?.copyWith(
-                  color: widget.color ??
-                      (widget.amount < 0
-                          ? AppColors.coral
-                          : AppColors.teal),
+                  color:
+                      widget.color ??
+                      (widget.amount < 0 ? AppColors.coral : AppColors.teal),
                   fontSize: (effectiveStyle.fontSize ?? 40) * 0.55,
                 ),
               ),
@@ -114,9 +106,7 @@ class _AmountDisplayState extends State<AmountDisplay>
             const SizedBox(width: AppSpacing.xs),
             Text(
               formatted,
-              style: effectiveStyle?.copyWith(
-                color: widget.color,
-              ),
+              style: effectiveStyle?.copyWith(color: widget.color),
             ),
           ],
         );

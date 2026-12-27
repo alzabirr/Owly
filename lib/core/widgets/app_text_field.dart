@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendra/core/theme/app_colors.dart';
 import 'package:spendra/core/theme/app_radii.dart';
 import 'package:spendra/core/theme/app_spacing.dart';
@@ -39,8 +39,9 @@ class AppTextField extends StatelessWidget {
     final fillColor = isDark
         ? AppColors.darkSurfaceElevated
         : AppColors.lightSurfaceElevated;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return TextField(
       controller: controller,

@@ -1,4 +1,5 @@
 import 'dart:io';
+
 import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -16,7 +17,9 @@ abstract final class CsvExporter {
 
     final buffer = StringBuffer();
     // CSV Header
-    buffer.writeln('ID,Date,Title,Type,Category,Amount,PaymentMethod,Merchant,Note');
+    buffer.writeln(
+      'ID,Date,Title,Type,Category,Amount,PaymentMethod,Merchant,Note',
+    );
 
     for (final e in expenses) {
       final categoryName = _escapeCsv(catMap[e.categoryId] ?? 'Uncategorized');
@@ -31,13 +34,17 @@ abstract final class CsvExporter {
     }
 
     final tempDir = await getTemporaryDirectory();
-    final file = File('${tempDir.path}/owly_export_${DateTime.now().millisecondsSinceEpoch}.csv');
+    final file = File(
+      '${tempDir.path}/owly_export_${DateTime.now().millisecondsSinceEpoch}.csv',
+    );
     await file.writeAsString(buffer.toString());
 
-    await Share.shareXFiles(
-      [XFile(file.path)],
-      subject: 'Owly Financial Data Export',
-      text: 'Here is your exported financial transaction data from Owly.',
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile(file.path)],
+        subject: 'Owly Financial Data Export',
+        text: 'Here is your exported financial transaction data from Owly.',
+      ),
     );
   }
 

@@ -14,21 +14,14 @@ abstract final class CurrencyFormatter {
     double amount, {
     String currencyCode = 'USD',
     String locale = 'en_US',
-  }) =>
-      _formatter(currencyCode, locale).format(amount);
+  }) => _formatter(currencyCode, locale).format(amount);
 
   /// Formats without currency symbol, e.g. "1,234.56".
-  static String formatAmount(
-    double amount, {
-    String locale = 'en_US',
-  }) =>
+  static String formatAmount(double amount, {String locale = 'en_US'}) =>
       NumberFormat('#,##0.00', locale).format(amount);
 
   /// Formats a compact value: "1.2K", "1.5M", etc.
-  static String formatCompact(
-    double amount, {
-    String currencyCode = 'USD',
-  }) {
+  static String formatCompact(double amount, {String currencyCode = 'USD'}) {
     final symbol = _symbol(currencyCode);
     if (amount.abs() >= 1000000) {
       return '$symbol${(amount / 1000000).toStringAsFixed(1)}M';

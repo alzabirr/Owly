@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendra/core/theme/app_colors.dart';
 import 'package:spendra/core/theme/app_radii.dart';
 import 'package:spendra/core/theme/app_spacing.dart';
@@ -40,7 +40,9 @@ class AppButton extends StatelessWidget {
     switch (variant) {
       case AppButtonVariant.primary:
         bgColor = isDisabled
-            ? (isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceElevated)
+            ? (isDark
+                  ? AppColors.darkSurfaceElevated
+                  : AppColors.lightSurfaceElevated)
             : AppColors.coral;
         fgColor = isDisabled ? AppColors.darkTextSecondary : Colors.white;
         shadows = (isDisabled || !hasShadow) ? [] : AppShadows.fab;
@@ -58,10 +60,7 @@ class AppButton extends StatelessWidget {
         ? SizedBox(
             width: 20,
             height: 20,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: fgColor,
-            ),
+            child: CircularProgressIndicator(strokeWidth: 2, color: fgColor),
           )
         : Row(
             mainAxisSize: MainAxisSize.min,

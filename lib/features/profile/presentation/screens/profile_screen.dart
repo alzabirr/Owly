@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/core/providers/providers.dart';
@@ -55,18 +54,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   'Edit Display Name',
-                  style: Theme.of(ctx).textTheme.titleLarge?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                  style: Theme.of(ctx).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Your display name is visible across the app and on cloud backup.',
                   style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
-                        color: isDark
-                            ? AppColors.darkTextSecondary
-                            : AppColors.lightTextSecondary,
-                      ),
+                    color: isDark
+                        ? AppColors.darkTextSecondary
+                        : AppColors.lightTextSecondary,
+                  ),
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 TextFormField(
@@ -113,8 +111,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             const SnackBar(
                               content: Row(
                                 children: [
-                                  Icon(Icons.check_circle_outline,
-                                      color: Colors.white, size: 20),
+                                  Icon(
+                                    Icons.check_circle_outline,
+                                    color: Colors.white,
+                                    size: 20,
+                                  ),
                                   SizedBox(width: 8),
                                   Text('Profile name updated successfully!'),
                                 ],
@@ -199,8 +200,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     final authState = ref.watch(authControllerProvider);
     final user = authState.user;
@@ -210,8 +212,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         ? user!.name!
         : (isGuest ? 'Guest User' : 'Owly User');
     final email = isGuest ? 'Offline Mode (Local Storage)' : user.email;
-    final initial =
-        (displayName.isNotEmpty ? displayName[0] : 'U').toUpperCase();
+    final initial = (displayName.isNotEmpty ? displayName[0] : 'U')
+        .toUpperCase();
 
     return Scaffold(
       body: CustomScrollView(
@@ -281,17 +283,15 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                                         AppColors.coral.withValues(alpha: 0.8),
                                         AppColors.coral,
                                       ]
-                                    : [
-                                        AppColors.teal,
-                                        const Color(0xFF0EA5E9),
-                                      ],
+                                    : [AppColors.teal, const Color(0xFF0EA5E9)],
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: (isGuest
-                                          ? AppColors.coral
-                                          : AppColors.teal)
-                                      .withValues(alpha: 0.35),
+                                  color:
+                                      (isGuest
+                                              ? AppColors.coral
+                                              : AppColors.teal)
+                                          .withValues(alpha: 0.35),
                                   blurRadius: 14,
                                   offset: const Offset(0, 6),
                                 ),
@@ -299,35 +299,37 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                             ),
                             child: (user?.photoUrl != null && !isGuest)
                                 ? Image.network(
-                                    user!.photoUrl!,
+                                    user.photoUrl!,
                                     width: 86,
                                     height: 86,
                                     fit: BoxFit.cover,
                                     errorBuilder:
                                         (context, error, stackTrace) => Center(
-                                      child: Text(
-                                        initial,
-                                        style: const TextStyle(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w800,
-                                          fontSize: 36,
-                                        ),
-                                      ),
-                                    ),
-                                    loadingBuilder:
-                                        (context, child, loadingProgress) {
-                                      if (loadingProgress == null) return child;
-                                      return Center(
-                                        child: Text(
-                                          initial,
-                                          style: const TextStyle(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w800,
-                                            fontSize: 36,
+                                          child: Text(
+                                            initial,
+                                            style: const TextStyle(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w800,
+                                              fontSize: 36,
+                                            ),
                                           ),
                                         ),
-                                      );
-                                    },
+                                    loadingBuilder:
+                                        (context, child, loadingProgress) {
+                                      if (loadingProgress == null) {
+                                            return child;
+                                      }
+                                          return Center(
+                                            child: Text(
+                                              initial,
+                                              style: const TextStyle(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w800,
+                                                fontSize: 36,
+                                              ),
+                                            ),
+                                          );
+                                        },
                                   )
                                 : Center(
                                     child: Text(
@@ -382,10 +384,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         if (!isGuest) ...[
                           const SizedBox(width: 6),
                           GestureDetector(
-                            onTap: () => _showEditNameDialog(
-                              context,
-                              user.name ?? '',
-                            ),
+                            onTap: () =>
+                                _showEditNameDialog(context, user.name ?? ''),
                             child: const Icon(
                               Icons.edit_outlined,
                               size: 18,
@@ -436,9 +436,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                           ),
                           const SizedBox(width: 6),
                           Text(
-                            isGuest
-                                ? 'Guest Account'
-                                : 'Verified Pro Member',
+                            isGuest ? 'Guest Account' : 'Verified Pro Member',
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -466,8 +464,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               child: !isGuest
                   ? OutlinedButton.icon(
                       onPressed: () => _handleSignOut(context),
-                      icon: const Icon(Icons.logout_rounded,
-                          color: AppColors.danger, size: 20),
+                      icon: const Icon(
+                        Icons.logout_rounded,
+                        color: AppColors.danger,
+                        size: 20,
+                      ),
                       label: const Text(
                         'Log Out of Owly',
                         style: TextStyle(

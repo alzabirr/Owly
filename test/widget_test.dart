@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:spendra/core/widgets/amount_display.dart';
 import 'package:spendra/core/widgets/empty_state.dart';
@@ -7,15 +7,13 @@ import 'package:spendra/features/category/presentation/widgets/category_chip.dar
 
 void main() {
   group('Core Widget Tests', () {
-    testWidgets('AmountLabel displays negative sign for expense', (tester) async {
+    testWidgets('AmountLabel displays negative sign for expense', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: AmountLabel(
-              amount: 45.5,
-              symbol: '\$',
-              isExpense: true,
-            ),
+            body: AmountLabel(amount: 45.5, symbol: '\$', isExpense: true),
           ),
         ),
       );
@@ -23,15 +21,13 @@ void main() {
       expect(find.text('-\$ 45.50'), findsOneWidget);
     });
 
-    testWidgets('AmountLabel displays positive sign for income', (tester) async {
+    testWidgets('AmountLabel displays positive sign for income', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            body: AmountLabel(
-              amount: 2500,
-              symbol: '\$',
-              isExpense: false,
-            ),
+            body: AmountLabel(amount: 2500, symbol: '\$', isExpense: false),
           ),
         ),
       );

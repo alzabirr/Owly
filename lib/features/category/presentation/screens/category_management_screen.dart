@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spendra/core/providers/providers.dart';
 import 'package:spendra/core/theme/app_colors.dart';
@@ -12,10 +12,12 @@ class CategoryManagementScreen extends ConsumerStatefulWidget {
   const CategoryManagementScreen({super.key});
 
   @override
-  ConsumerState<CategoryManagementScreen> createState() => _CategoryManagementScreenState();
+  ConsumerState<CategoryManagementScreen> createState() =>
+      _CategoryManagementScreenState();
 }
 
-class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScreen>
+class _CategoryManagementScreenState
+    extends ConsumerState<CategoryManagementScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
 
@@ -36,7 +38,9 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textSecondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     int catTime(Category c) {
       if (c.sortOrder > 0) return c.sortOrder;
@@ -45,15 +49,16 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
       return 0;
     }
 
-    final customCategories = (ref.watch(categoriesStreamProvider).valueOrNull ?? [])
-        .where((c) => !c.isDefault)
-        .toList()
-      ..sort((a, b) {
-        final tA = catTime(a);
-        final tB = catTime(b);
-        if (tA != tB) return tB.compareTo(tA);
-        return b.id.compareTo(a.id);
-      });
+    final customCategories =
+        (ref.watch(categoriesStreamProvider).value ?? [])
+            .where((c) => !c.isDefault)
+            .toList()
+          ..sort((a, b) {
+            final tA = catTime(a);
+            final tB = catTime(b);
+            if (tA != tB) return tB.compareTo(tA);
+            return b.id.compareTo(a.id);
+          });
 
     final customExpense = customCategories
         .where((c) => c.parentId != 'cat_income' && !c.id.contains('_inc_'))
@@ -62,7 +67,10 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
         .where((c) => c.parentId == 'cat_income' || c.id.contains('_inc_'))
         .toList();
 
-    final allExpenseCategories = [...customExpense, ...defaultExpenseCategories];
+    final allExpenseCategories = [
+      ...customExpense,
+      ...defaultExpenseCategories,
+    ];
     final allIncomeCategories = [...customIncome, ...defaultIncomeCategories];
 
     return Scaffold(
@@ -73,7 +81,10 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
           indicatorColor: AppColors.coral,
           labelColor: isDark ? Colors.white : Colors.black,
           unselectedLabelColor: textSecondary,
-          labelStyle: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+          labelStyle: const TextStyle(
+            fontWeight: FontWeight.w600,
+            fontSize: 15,
+          ),
           tabs: const [
             Tab(text: 'Expense Categories'),
             Tab(text: 'Income Categories'),
@@ -102,7 +113,10 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
         backgroundColor: AppColors.coral,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add_rounded),
-        label: const Text('New Category', style: TextStyle(fontWeight: FontWeight.bold)),
+        label: const Text(
+          'New Category',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
@@ -264,8 +278,12 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
       builder: (ctx) => StatefulBuilder(
         builder: (context, setSheetState) {
           final theme = Theme.of(context);
-          final activeThemeColor = isExpenseType ? AppColors.coral : AppColors.teal;
-          final textSecondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+          final activeThemeColor = isExpenseType
+              ? AppColors.coral
+              : AppColors.teal;
+          final textSecondary = isDark
+              ? AppColors.darkTextSecondary
+              : AppColors.lightTextSecondary;
 
           return Padding(
             padding: EdgeInsets.only(
@@ -284,7 +302,9 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                     children: [
                       Text(
                         'New Custom Category',
-                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       IconButton(
                         icon: const Icon(Icons.close, size: 20),
@@ -296,7 +316,9 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                   // Type Selector (Expense or Income)
                   Container(
                     decoration: BoxDecoration(
-                      color: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceElevated,
+                      color: isDark
+                          ? AppColors.darkSurfaceElevated
+                          : AppColors.lightSurfaceElevated,
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Row(
@@ -310,14 +332,18 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               decoration: BoxDecoration(
-                                color: isExpenseType ? AppColors.coral : Colors.transparent,
+                                color: isExpenseType
+                                    ? AppColors.coral
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(
                                 'Expense Category',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  color: isExpenseType ? Colors.white : textSecondary,
+                                  color: isExpenseType
+                                      ? Colors.white
+                                      : textSecondary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -333,14 +359,18 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               decoration: BoxDecoration(
-                                color: !isExpenseType ? AppColors.teal : Colors.transparent,
+                                color: !isExpenseType
+                                    ? AppColors.teal
+                                    : Colors.transparent,
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Text(
                                 'Income Category',
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
-                                  color: !isExpenseType ? Colors.white : textSecondary,
+                                  color: !isExpenseType
+                                      ? Colors.white
+                                      : textSecondary,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -358,19 +388,26 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                     decoration: InputDecoration(
                       hintText: 'Category Name (e.g. Snacks, Gym, Tuition)',
                       filled: true,
-                      fillColor: isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceElevated,
+                      fillColor: isDark
+                          ? AppColors.darkSurfaceElevated
+                          : AppColors.lightSurfaceElevated,
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
                         borderSide: BorderSide.none,
                       ),
-                      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Text(
                     'SELECT ICON',
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -380,24 +417,30 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                     child: GridView.builder(
                       scrollDirection: Axis.horizontal,
                       itemCount: iconChoices.length,
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        mainAxisSpacing: 8,
-                        crossAxisSpacing: 8,
-                      ),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 3,
+                            mainAxisSpacing: 8,
+                            crossAxisSpacing: 8,
+                          ),
                       itemBuilder: (context, idx) {
                         final item = iconChoices[idx];
                         final isSelected = item.$1 == selectedIcon;
                         return GestureDetector(
-                          onTap: () => setSheetState(() => selectedIcon = item.$1),
+                          onTap: () =>
+                              setSheetState(() => selectedIcon = item.$1),
                           child: Container(
                             decoration: BoxDecoration(
                               color: isSelected
                                   ? activeThemeColor.withValues(alpha: 0.2)
-                                  : (isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceElevated),
+                                  : (isDark
+                                        ? AppColors.darkSurfaceElevated
+                                        : AppColors.lightSurfaceElevated),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
-                                color: isSelected ? activeThemeColor : Colors.transparent,
+                                color: isSelected
+                                    ? activeThemeColor
+                                    : Colors.transparent,
                                 width: 1.5,
                               ),
                             ),
@@ -406,7 +449,9 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                               size: 20,
                               color: isSelected
                                   ? activeThemeColor
-                                  : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary),
+                                  : (isDark
+                                        ? AppColors.darkTextPrimary
+                                        : AppColors.lightTextPrimary),
                             ),
                           ),
                         );
@@ -417,7 +462,9 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                   Text(
                     'SELECT COLOR',
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary,
                       letterSpacing: 0.8,
                     ),
                   ),
@@ -440,7 +487,11 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                                 : null,
                           ),
                           child: isSelected
-                              ? const Icon(Icons.check, color: Colors.white, size: 16)
+                              ? const Icon(
+                                  Icons.check,
+                                  color: Colors.white,
+                                  size: 16,
+                                )
                               : null,
                         ),
                       );
@@ -457,11 +508,16 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                         final newCat = Category(
                           id: 'cat_custom_${isExpenseType ? "exp" : "inc"}_${DateTime.now().millisecondsSinceEpoch}',
                           name: name,
-                          iconKey: selectedIcon ?? (isExpenseType ? 'shopping_bag' : 'banknote'),
+                          iconKey:
+                              selectedIcon ??
+                              (isExpenseType ? 'shopping_bag' : 'banknote'),
                           colorToken: selectedColor,
-                          parentId: isExpenseType ? 'cat_expense' : 'cat_income',
+                          parentId: isExpenseType
+                              ? 'cat_expense'
+                              : 'cat_income',
                           isDefault: false,
-                          sortOrder: DateTime.now().millisecondsSinceEpoch ~/ 1000,
+                          sortOrder:
+                              DateTime.now().millisecondsSinceEpoch ~/ 1000,
                         );
 
                         await ref.read(categoryRepositoryProvider).add(newCat);
@@ -475,7 +531,10 @@ class _CategoryManagementScreenState extends ConsumerState<CategoryManagementScr
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text('Create Category', style: TextStyle(fontWeight: FontWeight.bold)),
+                      child: const Text(
+                        'Create Category',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ),
                 ],
@@ -506,9 +565,14 @@ class _CategoryListView extends StatelessWidget {
     final theme = Theme.of(context);
 
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(AppSpacing.base, AppSpacing.md, AppSpacing.base, 100),
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.base,
+        AppSpacing.md,
+        AppSpacing.base,
+        100,
+      ),
       itemCount: categories.length,
-      separatorBuilder: (_, __) => const SizedBox(height: AppSpacing.xs),
+      separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.xs),
       itemBuilder: (context, i) {
         final cat = categories[i];
         final color = AppColors.fromToken(cat.colorToken);
@@ -529,7 +593,9 @@ class _CategoryListView extends StatelessWidget {
               Expanded(
                 child: Text(
                   cat.name,
-                  style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600),
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
               if (cat.isDefault)

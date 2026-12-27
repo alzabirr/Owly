@@ -57,9 +57,11 @@ class AuthRepositoryImpl implements AuthRepository {
         } on AuthException catch (e) {
           if (e.message.toLowerCase().contains('email not confirmed') ||
               e.message.toLowerCase().contains('confirm')) {
-            return const Failure(AuthFailure(
-              'A verification link was sent to your email. Please click the link to activate, or turn OFF "Confirm email" in your Supabase Dashboard to login instantly!',
-            ));
+            return const Failure(
+              AuthFailure(
+                'A verification link was sent to your email. Please click the link to activate, or turn OFF "Confirm email" in your Supabase Dashboard to login instantly!',
+              ),
+            );
           }
           return Failure(AuthFailure(e.message));
         }
@@ -69,9 +71,11 @@ class AuthRepositoryImpl implements AuthRepository {
     } on AuthException catch (e, st) {
       if (e.message.toLowerCase().contains('email not confirmed') ||
           e.message.toLowerCase().contains('confirm')) {
-        return const Failure(AuthFailure(
-          'Email not confirmed yet. Please check your inbox/spam or disable "Confirm email" in Supabase Dashboard.',
-        ));
+        return const Failure(
+          AuthFailure(
+            'Email not confirmed yet. Please check your inbox/spam or disable "Confirm email" in Supabase Dashboard.',
+          ),
+        );
       }
       return Failure(AuthFailure(e.message), stackTrace: st);
     } catch (e, st) {
@@ -99,9 +103,11 @@ class AuthRepositoryImpl implements AuthRepository {
     } on AuthException catch (e, st) {
       if (e.message.toLowerCase().contains('email not confirmed') ||
           e.message.toLowerCase().contains('confirm')) {
-        return const Failure(AuthFailure(
-          'Email is not confirmed yet. Please verify the link sent to your inbox, or turn OFF "Confirm email" in Supabase Dashboard -> Authentication -> Providers -> Email.',
-        ));
+        return const Failure(
+          AuthFailure(
+            'Email is not confirmed yet. Please verify the link sent to your inbox, or turn OFF "Confirm email" in Supabase Dashboard -> Authentication -> Providers -> Email.',
+          ),
+        );
       }
       return Failure(AuthFailure(e.message), stackTrace: st);
     } catch (e, st) {
@@ -161,7 +167,9 @@ class AuthRepositoryImpl implements AuthRepository {
 
       final user = response.user;
       if (user == null) {
-        return const Failure(AuthFailure('Update profile failed: User is null'));
+        return const Failure(
+          AuthFailure('Update profile failed: User is null'),
+        );
       }
 
       return Success(AppUser.fromSupabaseUser(user));

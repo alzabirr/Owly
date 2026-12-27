@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:spendra/core/sync/supabase_sync_service.dart';
 import 'package:spendra/features/settings/data/models/settings_isar_model.dart';
 import 'package:spendra/features/settings/domain/entities/app_settings.dart';
@@ -11,13 +11,13 @@ class SettingsRepositoryImpl implements SettingsRepository {
   final SupabaseSyncService? _syncService;
 
   AppSettings _toEntity(SettingsIsarModel m) => AppSettings(
-        themeMode: AppThemeMode.values[m.themeModeIndex],
-        currencyCode: m.currencyCode,
-        locale: m.locale,
-        isBiometricLockEnabled: m.isBiometricLockEnabled,
-        lastBackupAt: m.lastBackupAt,
-        isFirstLaunch: m.isFirstLaunch,
-      );
+    themeMode: AppThemeMode.values[m.themeModeIndex],
+    currencyCode: m.currencyCode,
+    locale: m.locale,
+    isBiometricLockEnabled: m.isBiometricLockEnabled,
+    lastBackupAt: m.lastBackupAt,
+    isFirstLaunch: m.isFirstLaunch,
+  );
 
   SettingsIsarModel _toModel(AppSettings s) => SettingsIsarModel()
     ..id = 0

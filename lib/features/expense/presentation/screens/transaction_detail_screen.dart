@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/core/providers/providers.dart';
@@ -21,8 +21,8 @@ class TransactionDetailScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final allExpenses = ref.watch(allExpensesStreamProvider).valueOrNull ?? [];
-    final categories = ref.watch(categoriesStreamProvider).valueOrNull ?? [];
+    final allExpenses = ref.watch(allExpensesStreamProvider).value ?? [];
+    final categories = ref.watch(categoriesStreamProvider).value ?? [];
     final currency = ref.watch(currencyCodeProvider);
     final symbol = CurrencyFormatter.symbol(currency);
 
@@ -39,8 +39,9 @@ class TransactionDetailScreen extends ConsumerWidget {
 
     final cat = categories.where((c) => c.id == expense.categoryId).firstOrNull;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
     final color = expense.isExpense ? AppColors.coral : AppColors.teal;
 
     return Scaffold(
@@ -49,7 +50,8 @@ class TransactionDetailScreen extends ConsumerWidget {
         actions: [
           IconButton(
             icon: const Icon(Icons.edit_outlined),
-            onPressed: () => context.push(RouteNames.editExpensePath(expense.id)),
+            onPressed: () =>
+                context.push(RouteNames.editExpensePath(expense.id)),
           ),
         ],
       ),
@@ -78,8 +80,9 @@ class TransactionDetailScreen extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.xs),
                     Text(
                       expense.merchant!,
-                      style: theme.textTheme.bodyMedium
-                          ?.copyWith(color: textSecondary),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: textSecondary,
+                      ),
                     ),
                   ],
                   const SizedBox(height: AppSpacing.base),
@@ -163,8 +166,11 @@ class TransactionDetailScreen extends ConsumerWidget {
                     children: [
                       Row(
                         children: [
-                          Icon(Icons.description_outlined,
-                              size: 18, color: color),
+                          Icon(
+                            Icons.description_outlined,
+                            size: 18,
+                            color: color,
+                          ),
                           const SizedBox(width: 8),
                           Text(
                             'Note',
@@ -219,9 +225,7 @@ class TransactionDetailScreen extends ConsumerWidget {
                   if (expense.note != null && expense.note!.trim().isNotEmpty)
                     Text(
                       expense.note!,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        height: 1.4,
-                      ),
+                      style: theme.textTheme.bodyMedium?.copyWith(height: 1.4),
                     )
                   else
                     Text(
@@ -276,12 +280,17 @@ class TransactionDetailScreen extends ConsumerWidget {
   }
 
   void _editNoteDialog(
-      BuildContext context, WidgetRef ref, Expense expense, bool isDark) {
+    BuildContext context,
+    WidgetRef ref,
+    Expense expense,
+    bool isDark,
+  ) {
     final noteCtrl = TextEditingController(text: expense.note ?? '');
     final color = expense.isExpense ? AppColors.coral : AppColors.teal;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final bg =
-        isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceElevated;
+    final bg = isDark
+        ? AppColors.darkSurfaceElevated
+        : AppColors.lightSurfaceElevated;
 
     showModalBottomSheet(
       context: context,
@@ -310,8 +319,10 @@ class TransactionDetailScreen extends ConsumerWidget {
                     const SizedBox(width: 8),
                     const Text(
                       'Transaction Note',
-                      style:
-                          TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ],
                 ),
@@ -323,8 +334,10 @@ class TransactionDetailScreen extends ConsumerWidget {
                           .update(expense.copyWith(note: null));
                       if (ctx.mounted) Navigator.pop(ctx);
                     },
-                    child: const Text('Clear',
-                        style: TextStyle(color: AppColors.danger)),
+                    child: const Text(
+                      'Clear',
+                      style: TextStyle(color: AppColors.danger),
+                    ),
                   ),
               ],
             ),
@@ -334,8 +347,7 @@ class TransactionDetailScreen extends ConsumerWidget {
                 color: bg,
                 borderRadius: BorderRadius.circular(16),
               ),
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
               child: TextField(
                 controller: noteCtrl,
                 autofocus: true,
@@ -353,8 +365,11 @@ class TransactionDetailScreen extends ConsumerWidget {
               child: ElevatedButton(
                 onPressed: () async {
                   final text = noteCtrl.text.trim();
-                  await ref.read(expenseRepositoryProvider).update(
-                      expense.copyWith(note: text.isEmpty ? null : text));
+                  await ref
+                      .read(expenseRepositoryProvider)
+                      .update(
+                        expense.copyWith(note: text.isEmpty ? null : text),
+                      );
                   if (ctx.mounted) Navigator.pop(ctx);
                 },
                 style: ElevatedButton.styleFrom(
@@ -393,8 +408,9 @@ class _DetailRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
@@ -408,8 +424,9 @@ class _DetailRow extends StatelessWidget {
               children: [
                 Text(
                   label,
-                  style: theme.textTheme.labelSmall
-                      ?.copyWith(color: textSecondary),
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: textSecondary,
+                  ),
                 ),
                 Text(value, style: theme.textTheme.bodyLarge),
               ],

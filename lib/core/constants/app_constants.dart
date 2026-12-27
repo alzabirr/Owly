@@ -10,8 +10,8 @@ abstract final class AppConstants {
   static const int settingsIsarId = 0;
 
   // Budgets
-  static const double budgetWarningThreshold = 0.8;  // 80%
-  static const double budgetDangerThreshold = 1.0;   // 100%
+  static const double budgetWarningThreshold = 0.8; // 80%
+  static const double budgetDangerThreshold = 1.0; // 100%
 
   // Transactions
   static const double largeTransactionWarning = 1000.0;

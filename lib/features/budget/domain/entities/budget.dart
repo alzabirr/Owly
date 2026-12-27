@@ -7,7 +7,7 @@ enum BudgetPeriod { monthly, weekly }
 /// Domain entity for a budget limit.
 /// If [categoryId] is null, it represents the overall monthly budget.
 @freezed
-class Budget with _$Budget {
+abstract class Budget with _$Budget {
   const factory Budget({
     required String id,
     required double amount,

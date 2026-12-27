@@ -6,7 +6,7 @@ enum AppThemeMode { system, light, dark }
 
 /// Domain entity for user preferences.
 @freezed
-class AppSettings with _$AppSettings {
+abstract class AppSettings with _$AppSettings {
   const factory AppSettings({
     @Default(AppThemeMode.system) AppThemeMode themeMode,
     @Default('USD') String currencyCode,

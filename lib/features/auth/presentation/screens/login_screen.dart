@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/core/providers/providers.dart';
@@ -115,8 +115,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final authState = ref.watch(authControllerProvider);
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return Scaffold(
       appBar: AppBar(
@@ -194,12 +195,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.error_outline, color: AppColors.danger, size: 20),
+                          const Icon(
+                            Icons.error_outline,
+                            color: AppColors.danger,
+                            size: 20,
+                          ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               authState.errorMessage!,
-                              style: const TextStyle(color: AppColors.danger, fontSize: 13),
+                              style: const TextStyle(
+                                color: AppColors.danger,
+                                fontSize: 13,
+                              ),
                             ),
                           ),
                         ],
@@ -319,7 +327,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   // Divider OR
                   Row(
                     children: [
-                      Expanded(child: Divider(color: isDark ? AppColors.darkDivider : AppColors.lightDivider)),
+                      Expanded(
+                        child: Divider(
+                          color: isDark
+                              ? AppColors.darkDivider
+                              : AppColors.lightDivider,
+                        ),
+                      ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
@@ -331,7 +345,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           ),
                         ),
                       ),
-                      Expanded(child: Divider(color: isDark ? AppColors.darkDivider : AppColors.lightDivider)),
+                      Expanded(
+                        child: Divider(
+                          color: isDark
+                              ? AppColors.darkDivider
+                              : AppColors.lightDivider,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -352,7 +372,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           borderRadius: AppRadii.mdRadius,
                         ),
                         side: BorderSide(
-                          color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                          color: isDark
+                              ? AppColors.darkDivider
+                              : AppColors.lightDivider,
                         ),
                       ),
                       child: Row(
@@ -400,7 +422,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         style: TextStyle(color: textSecondary),
                       ),
                       TextButton(
-                        onPressed: () => context.pushReplacement(RouteNames.signup),
+                        onPressed: () =>
+                            context.pushReplacement(RouteNames.signup),
                         child: const Text(
                           'Sign Up',
                           style: TextStyle(

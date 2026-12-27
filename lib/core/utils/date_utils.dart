@@ -60,8 +60,7 @@ abstract final class AppDateUtils {
     }
     // Sort by date descending
     return Map.fromEntries(
-      map.entries.toList()
-        ..sort((a, b) => b.key.compareTo(a.key)),
+      map.entries.toList()..sort((a, b) => b.key.compareTo(a.key)),
     );
   }
 

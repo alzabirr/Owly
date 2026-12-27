@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,7 +7,6 @@ import 'package:spendra/core/database/isar_provider.dart';
 import 'package:spendra/core/providers/providers.dart';
 import 'package:spendra/core/utils/result.dart';
 import 'package:spendra/features/auth/domain/entities/app_user.dart';
-import 'package:spendra/features/auth/domain/repositories/auth_repository.dart';
 
 class AppAuthState {
   const AppAuthState({
@@ -40,57 +40,49 @@ class AppAuthState {
   }
 }
 
-class AuthController extends StateNotifier<AppAuthState> {
-  AuthController(this._authRepo, this._ref)
-      : super(AppAuthState(user: _authRepo.currentUser)) {
-    _authRepo.authStateChanges().listen((user) {
+class AuthController extends Notifier<AppAuthState> {
+  @override
+  AppAuthState build() {
+    final authRepo = ref.watch(authRepositoryProvider);
+    ref.listen(authStateStreamProvider, (previous, next) {
+      if (!next.hasValue || !ref.mounted) return;
+
+      final user = next.requireValue;
       state = state.copyWith(user: user, clearUser: user == null);
       if (user != null) {
-        syncData();
+        unawaited(syncData());
       }
     });
 
-    // Auto-sync whenever internet connectivity is restored
-    _connectivitySubscription = Connectivity().onConnectivityChanged.listen((results) {
-      final isOnline = results.any((r) => r != ConnectivityResult.none);
-      if (isOnline && state.isAuthenticated) {
-        debugPrint('Network restored: triggering automatic cloud sync...');
-        syncData();
-      }
-    });
+    final connectivitySubscription = Connectivity().onConnectivityChanged
+        .listen((results) {
+          if (!ref.mounted) return;
+          final isOnline = results.any((r) => r != ConnectivityResult.none);
+          if (isOnline && state.isAuthenticated) {
+            debugPrint('Network restored: triggering automatic cloud sync...');
+            unawaited(syncData());
+          }
+        });
+    ref.onDispose(() => unawaited(connectivitySubscription.cancel()));
+
+    return AppAuthState(user: authRepo.currentUser);
   }
 
-  final AuthRepository _authRepo;
-  final Ref _ref;
-  StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
-
-  @override
-  void dispose() {
-    _connectivitySubscription?.cancel();
-    super.dispose();
-  }
-
-  Future<bool> signIn({
-    required String email,
-    required String password,
-  }) async {
+  Future<bool> signIn({required String email, required String password}) async {
     state = state.copyWith(isLoading: true, clearError: true);
-    final result = await _authRepo.signIn(
-      email: email,
-      password: password,
-    );
+    final result = await ref
+        .read(authRepositoryProvider)
+        .signIn(email: email, password: password);
+    if (!ref.mounted) return false;
 
     return result.when(
       success: (user) {
         state = state.copyWith(user: user, isLoading: false);
-        syncData();
+        unawaited(syncData());
         return true;
       },
       failure: (f) {
-        state = state.copyWith(
-          isLoading: false,
-          errorMessage: f.message,
-        );
+        state = state.copyWith(isLoading: false, errorMessage: f.message);
         return false;
       },
     );
@@ -102,23 +94,19 @@ class AuthController extends StateNotifier<AppAuthState> {
     String? name,
   }) async {
     state = state.copyWith(isLoading: true, clearError: true);
-    final result = await _authRepo.signUp(
-      email: email,
-      password: password,
-      name: name,
-    );
+    final result = await ref
+        .read(authRepositoryProvider)
+        .signUp(email: email, password: password, name: name);
+    if (!ref.mounted) return false;
 
     return result.when(
       success: (user) {
         state = state.copyWith(user: user, isLoading: false);
-        syncData();
+        unawaited(syncData());
         return true;
       },
       failure: (f) {
-        state = state.copyWith(
-          isLoading: false,
-          errorMessage: f.message,
-        );
+        state = state.copyWith(isLoading: false, errorMessage: f.message);
         return false;
       },
     );
@@ -126,17 +114,16 @@ class AuthController extends StateNotifier<AppAuthState> {
 
   Future<bool> signInWithGoogle() async {
     state = state.copyWith(isLoading: true, clearError: true);
-    final result = await _authRepo.signInWithGoogle();
+    final result = await ref.read(authRepositoryProvider).signInWithGoogle();
+    if (!ref.mounted) return false;
+
     return result.when(
       success: (ok) {
         state = state.copyWith(isLoading: false);
         return ok;
       },
       failure: (f) {
-        state = state.copyWith(
-          isLoading: false,
-          errorMessage: f.message,
-        );
+        state = state.copyWith(isLoading: false, errorMessage: f.message);
         return false;
       },
     );
@@ -144,13 +131,17 @@ class AuthController extends StateNotifier<AppAuthState> {
 
   Future<void> signOut() async {
     state = state.copyWith(isLoading: true);
-    await _authRepo.signOut();
+    await ref.read(authRepositoryProvider).signOut();
+    if (!ref.mounted) return;
+
     state = const AppAuthState();
   }
 
   Future<bool> resetPassword(String email) async {
     state = state.copyWith(isLoading: true, clearError: true);
-    final result = await _authRepo.resetPassword(email);
+    final result = await ref.read(authRepositoryProvider).resetPassword(email);
+    if (!ref.mounted) return false;
+
     return result.when(
       success: (_) {
         state = state.copyWith(isLoading: false);
@@ -167,33 +158,34 @@ class AuthController extends StateNotifier<AppAuthState> {
     if (state.isSyncing) return;
     state = state.copyWith(isSyncing: true);
     try {
-      final syncService = _ref.read(supabaseSyncServiceProvider);
-      final isar = _ref.read(isarProvider);
+      final syncService = ref.read(supabaseSyncServiceProvider);
+      final isar = ref.read(isarProvider);
 
-      // 1. Push local changes
       await syncService.pushAllLocalData(isar);
-      // 2. Pull remote changes
       await syncService.pullAllCloudData(isar);
-    } catch (e) {
-      // ignore
+    } on Exception catch (error, stackTrace) {
+      debugPrint('Cloud sync failed: $error\n$stackTrace');
     } finally {
-      state = state.copyWith(isSyncing: false);
+      if (ref.mounted) {
+        state = state.copyWith(isSyncing: false);
+      }
     }
   }
 
   Future<bool> updateProfileName(String name) async {
     state = state.copyWith(isLoading: true, clearError: true);
-    final result = await _authRepo.updateProfile(name: name);
+    final result = await ref
+        .read(authRepositoryProvider)
+        .updateProfile(name: name);
+    if (!ref.mounted) return false;
+
     return result.when(
       success: (user) {
         state = state.copyWith(user: user, isLoading: false);
         return true;
       },
       failure: (f) {
-        state = state.copyWith(
-          isLoading: false,
-          errorMessage: f.message,
-        );
+        state = state.copyWith(isLoading: false, errorMessage: f.message);
         return false;
       },
     );

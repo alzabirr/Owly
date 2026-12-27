@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:spendra/features/expense/data/models/expense_isar_model.dart';
 import 'package:spendra/features/expense/domain/entities/expense.dart';
 import 'package:spendra/features/expense/domain/repositories/expense_repository.dart';
@@ -14,22 +14,25 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
 
   // ── Mappers ──────────────────────────────────────────────────────────────
   Expense _toEntity(ExpenseIsarModel m) => Expense(
-        id: m.uuid,
-        title: m.title,
-        amount: m.amount,
-        categoryId: m.categoryId,
-        type: TransactionType.values[m.typeIndex],
-        paymentMethod: PaymentMethod.values[m.paymentMethodIndex],
-        date: m.date ?? DateTime.now(),
-        createdAt: m.createdAt ?? m.date ?? DateTime.fromMillisecondsSinceEpoch(m.id * 1000),
-        updatedAt: m.updatedAt ?? m.date ?? DateTime.now(),
-        merchant: m.merchant,
-        note: m.note,
-        location: m.location,
-        receiptPath: m.receiptPath,
-        tags: List<String>.from(m.tags),
-        isDeleted: m.isDeleted,
-      );
+    id: m.uuid,
+    title: m.title,
+    amount: m.amount,
+    categoryId: m.categoryId,
+    type: TransactionType.values[m.typeIndex],
+    paymentMethod: PaymentMethod.values[m.paymentMethodIndex],
+    date: m.date ?? DateTime.now(),
+    createdAt:
+        m.createdAt ??
+        m.date ??
+        DateTime.fromMillisecondsSinceEpoch(m.id * 1000),
+    updatedAt: m.updatedAt ?? m.date ?? DateTime.now(),
+    merchant: m.merchant,
+    note: m.note,
+    location: m.location,
+    receiptPath: m.receiptPath,
+    tags: List<String>.from(m.tags),
+    isDeleted: m.isDeleted,
+  );
 
   ExpenseIsarModel _toModel(Expense e) => ExpenseIsarModel()
     ..uuid = e.id
@@ -56,17 +59,15 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         .optional(!includeDeleted, (q) => q.isDeletedEqualTo(false))
         .sortByCreatedAtDesc()
         .build();
-    return query
-        .watch(fireImmediately: true)
-        .map((list) {
-          final res = list.map(_toEntity).toList();
-          res.sort((a, b) {
-            final cmp = b.createdAt.compareTo(a.createdAt);
-            if (cmp != 0) return cmp;
-            return b.date.compareTo(a.date);
-          });
-          return res;
-        });
+    return query.watch(fireImmediately: true).map((list) {
+      final res = list.map(_toEntity).toList();
+      res.sort((a, b) {
+        final cmp = b.createdAt.compareTo(a.createdAt);
+        if (cmp != 0) return cmp;
+        return b.date.compareTo(a.date);
+      });
+      return res;
+    });
   }
 
   @override
@@ -77,17 +78,15 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         .dateBetween(start, end)
         .sortByCreatedAtDesc()
         .build();
-    return query
-        .watch(fireImmediately: true)
-        .map((list) {
-          final res = list.map(_toEntity).toList();
-          res.sort((a, b) {
-            final cmp = b.createdAt.compareTo(a.createdAt);
-            if (cmp != 0) return cmp;
-            return b.date.compareTo(a.date);
-          });
-          return res;
-        });
+    return query.watch(fireImmediately: true).map((list) {
+      final res = list.map(_toEntity).toList();
+      res.sort((a, b) {
+        final cmp = b.createdAt.compareTo(a.createdAt);
+        if (cmp != 0) return cmp;
+        return b.date.compareTo(a.date);
+      });
+      return res;
+    });
   }
 
   @override
@@ -98,17 +97,15 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         .categoryIdEqualTo(categoryId)
         .sortByCreatedAtDesc()
         .build();
-    return query
-        .watch(fireImmediately: true)
-        .map((list) {
-          final res = list.map(_toEntity).toList();
-          res.sort((a, b) {
-            final cmp = b.createdAt.compareTo(a.createdAt);
-            if (cmp != 0) return cmp;
-            return b.date.compareTo(a.date);
-          });
-          return res;
-        });
+    return query.watch(fireImmediately: true).map((list) {
+      final res = list.map(_toEntity).toList();
+      res.sort((a, b) {
+        final cmp = b.createdAt.compareTo(a.createdAt);
+        if (cmp != 0) return cmp;
+        return b.date.compareTo(a.date);
+      });
+      return res;
+    });
   }
 
   @override
@@ -219,12 +216,14 @@ class ExpenseRepositoryImpl implements ExpenseRepository {
         .filter()
         .isDeletedEqualTo(false)
         .and()
-        .group((q) => q
-            .titleContains(query, caseSensitive: false)
-            .or()
-            .merchantContains(query, caseSensitive: false)
-            .or()
-            .noteContains(query, caseSensitive: false))
+        .group(
+          (q) => q
+              .titleContains(query, caseSensitive: false)
+              .or()
+              .merchantContains(query, caseSensitive: false)
+              .or()
+              .noteContains(query, caseSensitive: false),
+        )
         .sortByDateDesc()
         .findAll();
     return matches.map(_toEntity).toList();

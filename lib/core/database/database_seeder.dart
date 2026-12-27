@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:spendra/core/constants/default_categories.dart';
 import 'package:spendra/features/category/data/models/category_isar_model.dart';
 import 'package:spendra/features/settings/data/models/settings_isar_model.dart';

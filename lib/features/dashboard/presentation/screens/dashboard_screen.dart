@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/core/providers/providers.dart';
@@ -80,7 +80,8 @@ class DashboardScreen extends ConsumerWidget {
                   child: EmptyState(
                     icon: Icons.account_balance_wallet_outlined,
                     title: 'No transactions yet',
-                    subtitle: 'Add your first expense or income to get started.',
+                    subtitle:
+                        'Add your first expense or income to get started.',
                   ),
                 ),
               ),
@@ -102,20 +103,15 @@ class DashboardScreen extends ConsumerWidget {
               ),
             ),
             SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (context, i) {
-                  final expense = summary.recentTransactions[i];
-                  return _RecentTile(expense: expense, symbol: symbol);
-                },
-                childCount: summary.recentTransactions.length,
-              ),
+              delegate: SliverChildBuilderDelegate((context, i) {
+                final expense = summary.recentTransactions[i];
+                return _RecentTile(expense: expense, symbol: symbol);
+              }, childCount: summary.recentTransactions.length),
             ),
           ],
 
           // Bottom padding for floating nav bar
-          const SliverToBoxAdapter(
-            child: SizedBox(height: 120),
-          ),
+          const SliverToBoxAdapter(child: SizedBox(height: 120)),
         ],
       ),
     );
@@ -148,19 +144,26 @@ class _BalanceCardState extends State<_BalanceCard> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
-    final formattedBalance = CurrencyFormatter.formatAmount(widget.balance.abs());
+    final formattedBalance = CurrencyFormatter.formatAmount(
+      widget.balance.abs(),
+    );
     final displayBalance = _hideBalance
         ? '••••••'
         : '${widget.balance < 0 ? '-' : ''}${widget.symbol} $formattedBalance';
 
     final formattedIncome = CurrencyFormatter.formatAmount(widget.income);
-    final displayIncome = _hideBalance ? '••••••' : '+${widget.symbol} $formattedIncome';
+    final displayIncome = _hideBalance
+        ? '••••••'
+        : '+${widget.symbol} $formattedIncome';
 
     final formattedSpent = CurrencyFormatter.formatAmount(widget.expense);
-    final displaySpent = _hideBalance ? '••••••' : '-${widget.symbol} $formattedSpent';
+    final displaySpent = _hideBalance
+        ? '••••••'
+        : '-${widget.symbol} $formattedSpent';
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
@@ -227,8 +230,10 @@ class _BalanceCardState extends State<_BalanceCard> {
               // Income Pill Badge
               Expanded(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.teal.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(14),
@@ -278,8 +283,10 @@ class _BalanceCardState extends State<_BalanceCard> {
               // Spent Pill Badge
               Expanded(
                 child: Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.coral.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(14),
@@ -393,9 +400,7 @@ class _WalletGraphic extends StatelessWidget {
               decoration: BoxDecoration(
                 color: const Color(0xFF22252A),
                 borderRadius: BorderRadius.circular(18),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: 0.08),
-                ),
+                border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
               ),
               child: Stack(
                 children: [
@@ -455,9 +460,12 @@ class _BudgetCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final trackColor = isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceElevated;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
+    final trackColor = isDark
+        ? AppColors.darkSurfaceElevated
+        : AppColors.lightSurfaceElevated;
 
     final Color progressColor;
     if (progress >= 1.0) {
@@ -468,7 +476,8 @@ class _BudgetCard extends StatelessWidget {
       progressColor = AppColors.coral;
     }
 
-    final daysLeft = AppDateUtils.endOfMonth.difference(DateTime.now()).inDays + 1;
+    final daysLeft =
+        AppDateUtils.endOfMonth.difference(DateTime.now()).inDays + 1;
 
     return Container(
       padding: const EdgeInsets.all(AppSpacing.base),
@@ -482,10 +491,7 @@ class _BudgetCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Monthly Budget',
-                style: theme.textTheme.titleMedium,
-              ),
+              Text('Monthly Budget', style: theme.textTheme.titleMedium),
               Text(
                 '${(progress * 100).toInt()}% used',
                 style: theme.textTheme.bodySmall?.copyWith(
@@ -512,9 +518,7 @@ class _BudgetCard extends StatelessWidget {
           const SizedBox(height: AppSpacing.sm),
           Text(
             'You have $symbol ${CurrencyFormatter.formatAmount(remaining.clamp(0, double.infinity))} left for $daysLeft day${daysLeft == 1 ? '' : 's'}.',
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: textSecondary,
-            ),
+            style: theme.textTheme.bodyMedium?.copyWith(color: textSecondary),
           ),
         ],
       ),
@@ -534,9 +538,15 @@ class _RecentTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final customCats = ref.watch(categoriesStreamProvider).valueOrNull ?? [];
-    final allCats = [...defaultExpenseCategories, ...defaultIncomeCategories, ...customCats];
-    final Category? category = allCats.where((c) => c.id == expense.categoryId).firstOrNull;
+    final customCats = ref.watch(categoriesStreamProvider).value ?? [];
+    final allCats = [
+      ...defaultExpenseCategories,
+      ...defaultIncomeCategories,
+      ...customCats,
+    ];
+    final Category? category = allCats
+        .where((c) => c.id == expense.categoryId)
+        .firstOrNull;
 
     final isIncome = expense.isIncome;
 
@@ -586,15 +596,20 @@ class _RecentTile extends ConsumerWidget {
               Expanded(
                 child: Builder(
                   builder: (context) {
-                    final String catName = category?.name ?? (isIncome ? 'Income' : 'Expense');
-                    final bool isTitleSame = expense.title.trim().toLowerCase() == catName.trim().toLowerCase();
+                    final String catName =
+                        category?.name ?? (isIncome ? 'Income' : 'Expense');
+                    final bool isTitleSame =
+                        expense.title.trim().toLowerCase() ==
+                        catName.trim().toLowerCase();
 
                     String subtitleText;
                     if (!isTitleSame) {
                       subtitleText = catName;
-                    } else if (expense.merchant != null && expense.merchant!.trim().isNotEmpty) {
+                    } else if (expense.merchant != null &&
+                        expense.merchant!.trim().isNotEmpty) {
                       subtitleText = expense.merchant!.trim();
-                    } else if (expense.note != null && expense.note!.trim().isNotEmpty) {
+                    } else if (expense.note != null &&
+                        expense.note!.trim().isNotEmpty) {
                       subtitleText = expense.note!.trim();
                     } else {
                       subtitleText = AppDateUtils.formatTime(expense.date);

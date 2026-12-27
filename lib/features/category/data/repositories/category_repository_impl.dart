@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:spendra/features/category/data/models/category_isar_model.dart';
 import 'package:spendra/features/category/domain/entities/category.dart';
 import 'package:spendra/features/category/domain/repositories/category_repository.dart';
@@ -14,16 +14,16 @@ class CategoryRepositoryImpl implements CategoryRepository {
 
   // ── Mappers ──────────────────────────────────────────────────────────────
   Category _toEntity(CategoryIsarModel m) => Category(
-        id: m.uuid,
-        name: m.name,
-        iconKey: m.iconKey,
-        colorToken: m.colorToken,
-        parentId: m.parentId,
-        isDefault: m.isDefault,
-        monthlyBudget: m.monthlyBudget,
-        isArchived: m.isArchived,
-        sortOrder: m.sortOrder != 0 ? m.sortOrder : m.id,
-      );
+    id: m.uuid,
+    name: m.name,
+    iconKey: m.iconKey,
+    colorToken: m.colorToken,
+    parentId: m.parentId,
+    isDefault: m.isDefault,
+    monthlyBudget: m.monthlyBudget,
+    isArchived: m.isArchived,
+    sortOrder: m.sortOrder != 0 ? m.sortOrder : m.id,
+  );
 
   CategoryIsarModel _toModel(Category e) => CategoryIsarModel()
     ..uuid = e.id
@@ -44,9 +44,9 @@ class CategoryRepositoryImpl implements CategoryRepository {
         .optional(!includeArchived, (q) => q.isArchivedEqualTo(false))
         .sortBySortOrderDesc()
         .build();
-    return query.watch(fireImmediately: true).map(
-          (list) => list.map(_toEntity).toList(),
-        );
+    return query
+        .watch(fireImmediately: true)
+        .map((list) => list.map(_toEntity).toList());
   }
 
   @override

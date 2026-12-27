@@ -7,7 +7,7 @@ part of 'settings_isar_model.dart';
 // **************************************************************************
 
 // coverage:ignore-file
-// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types
+// ignore_for_file: duplicate_ignore, non_constant_identifier_names, constant_identifier_names, invalid_use_of_protected_member, unnecessary_cast, prefer_const_constructors, lines_longer_than_80_chars, require_trailing_commas, inference_failure_on_function_invocation, unnecessary_parenthesis, unnecessary_raw_strings, unnecessary_null_checks, join_return_with_assignment, prefer_final_locals, avoid_js_rounded_ints, avoid_positional_boolean_parameters, always_specify_types, experimental_member_use
 
 extension GetSettingsIsarModelCollection on Isar {
   IsarCollection<SettingsIsarModel> get settingsIsarModels => this.collection();
@@ -37,17 +37,14 @@ const SettingsIsarModelSchema = CollectionSchema(
       name: r'lastBackupAt',
       type: IsarType.dateTime,
     ),
-    r'locale': PropertySchema(
-      id: 4,
-      name: r'locale',
-      type: IsarType.string,
-    ),
+    r'locale': PropertySchema(id: 4, name: r'locale', type: IsarType.string),
     r'themeModeIndex': PropertySchema(
       id: 5,
       name: r'themeModeIndex',
       type: IsarType.long,
-    )
+    ),
   },
+
   estimateSize: _settingsIsarModelEstimateSize,
   serialize: _settingsIsarModelSerialize,
   deserialize: _settingsIsarModelDeserialize,
@@ -56,10 +53,11 @@ const SettingsIsarModelSchema = CollectionSchema(
   indexes: {},
   links: {},
   embeddedSchemas: {},
+
   getId: _settingsIsarModelGetId,
   getLinks: _settingsIsarModelGetLinks,
   attach: _settingsIsarModelAttach,
-  version: '3.1.0+1',
+  version: '3.4.1',
 );
 
 int _settingsIsarModelEstimateSize(
@@ -133,12 +131,16 @@ Id _settingsIsarModelGetId(SettingsIsarModel object) {
 }
 
 List<IsarLinkBase<dynamic>> _settingsIsarModelGetLinks(
-    SettingsIsarModel object) {
+  SettingsIsarModel object,
+) {
   return [];
 }
 
 void _settingsIsarModelAttach(
-    IsarCollection<dynamic> col, Id id, SettingsIsarModel object) {
+  IsarCollection<dynamic> col,
+  Id id,
+  SettingsIsarModel object,
+) {
   object.id = id;
 }
 
@@ -154,17 +156,14 @@ extension SettingsIsarModelQueryWhereSort
 extension SettingsIsarModelQueryWhere
     on QueryBuilder<SettingsIsarModel, SettingsIsarModel, QWhereClause> {
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterWhereClause>
-      idEqualTo(Id id) {
+  idEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: id,
-        upper: id,
-      ));
+      return query.addWhereClause(IdWhereClause.between(lower: id, upper: id));
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterWhereClause>
-      idNotEqualTo(Id id) {
+  idNotEqualTo(Id id) {
     return QueryBuilder.apply(this, (query) {
       if (query.whereSort == Sort.asc) {
         return query
@@ -187,7 +186,7 @@ extension SettingsIsarModelQueryWhere
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterWhereClause>
-      idGreaterThan(Id id, {bool include = false}) {
+  idGreaterThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.greaterThan(lower: id, includeLower: include),
@@ -196,7 +195,7 @@ extension SettingsIsarModelQueryWhere
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterWhereClause>
-      idLessThan(Id id, {bool include = false}) {
+  idLessThan(Id id, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
       return query.addWhereClause(
         IdWhereClause.lessThan(upper: id, includeUpper: include),
@@ -205,19 +204,21 @@ extension SettingsIsarModelQueryWhere
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterWhereClause>
-      idBetween(
+  idBetween(
     Id lowerId,
     Id upperId, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addWhereClause(IdWhereClause.between(
-        lower: lowerId,
-        includeLower: includeLower,
-        upper: upperId,
-        includeUpper: includeUpper,
-      ));
+      return query.addWhereClause(
+        IdWhereClause.between(
+          lower: lowerId,
+          includeLower: includeLower,
+          upper: upperId,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -225,53 +226,56 @@ extension SettingsIsarModelQueryWhere
 extension SettingsIsarModelQueryFilter
     on QueryBuilder<SettingsIsarModel, SettingsIsarModel, QFilterCondition> {
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  currencyCodeEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'currencyCode',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'currencyCode',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'currencyCode',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeLessThan(
+  currencyCodeGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'currencyCode',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'currencyCode',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeBetween(
+  currencyCodeLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'currencyCode',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
+  currencyCodeBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -279,285 +283,289 @@ extension SettingsIsarModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'currencyCode',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'currencyCode',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  currencyCodeStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'currencyCode',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'currencyCode',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  currencyCodeEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'currencyCode',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'currencyCode',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeContains(String value, {bool caseSensitive = true}) {
+  currencyCodeContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'currencyCode',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'currencyCode',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeMatches(String pattern, {bool caseSensitive = true}) {
+  currencyCodeMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'currencyCode',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'currencyCode',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeIsEmpty() {
+  currencyCodeIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'currencyCode',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'currencyCode', value: ''),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      currencyCodeIsNotEmpty() {
+  currencyCodeIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'currencyCode',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'currencyCode', value: ''),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      idEqualTo(Id value) {
+  idEqualTo(Id value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'id', value: value),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      idGreaterThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idGreaterThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      idLessThan(
-    Id value, {
-    bool include = false,
-  }) {
+  idLessThan(Id value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'id',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'id',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      idBetween(
+  idBetween(
     Id lower,
     Id upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'id',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'id',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      isBiometricLockEnabledEqualTo(bool value) {
+  isBiometricLockEnabledEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'isBiometricLockEnabled',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'isBiometricLockEnabled',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      isFirstLaunchEqualTo(bool value) {
+  isFirstLaunchEqualTo(bool value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'isFirstLaunch',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'isFirstLaunch', value: value),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      lastBackupAtIsNull() {
+  lastBackupAtIsNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNull(
-        property: r'lastBackupAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNull(property: r'lastBackupAt'),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      lastBackupAtIsNotNull() {
+  lastBackupAtIsNotNull() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(const FilterCondition.isNotNull(
-        property: r'lastBackupAt',
-      ));
+      return query.addFilterCondition(
+        const FilterCondition.isNotNull(property: r'lastBackupAt'),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      lastBackupAtEqualTo(DateTime? value) {
+  lastBackupAtEqualTo(DateTime? value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'lastBackupAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'lastBackupAt', value: value),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      lastBackupAtGreaterThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  lastBackupAtGreaterThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'lastBackupAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'lastBackupAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      lastBackupAtLessThan(
-    DateTime? value, {
-    bool include = false,
-  }) {
+  lastBackupAtLessThan(DateTime? value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'lastBackupAt',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'lastBackupAt',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      lastBackupAtBetween(
+  lastBackupAtBetween(
     DateTime? lower,
     DateTime? upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'lastBackupAt',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'lastBackupAt',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeEqualTo(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  localeEqualTo(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'locale',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(
+          property: r'locale',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeGreaterThan(
-    String value, {
-    bool include = false,
-    bool caseSensitive = true,
-  }) {
-    return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'locale',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
-    });
-  }
-
-  QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeLessThan(
+  localeGreaterThan(
     String value, {
     bool include = false,
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'locale',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'locale',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeBetween(
+  localeLessThan(
+    String value, {
+    bool include = false,
+    bool caseSensitive = true,
+  }) {
+    return QueryBuilder.apply(this, (query) {
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'locale',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
+    });
+  }
+
+  QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
+  localeBetween(
     String lower,
     String upper, {
     bool includeLower = true,
@@ -565,140 +573,141 @@ extension SettingsIsarModelQueryFilter
     bool caseSensitive = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'locale',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'locale',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeStartsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  localeStartsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.startsWith(
-        property: r'locale',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.startsWith(
+          property: r'locale',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeEndsWith(
-    String value, {
-    bool caseSensitive = true,
-  }) {
+  localeEndsWith(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.endsWith(
-        property: r'locale',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.endsWith(
+          property: r'locale',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeContains(String value, {bool caseSensitive = true}) {
+  localeContains(String value, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.contains(
-        property: r'locale',
-        value: value,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.contains(
+          property: r'locale',
+          value: value,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeMatches(String pattern, {bool caseSensitive = true}) {
+  localeMatches(String pattern, {bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.matches(
-        property: r'locale',
-        wildcard: pattern,
-        caseSensitive: caseSensitive,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.matches(
+          property: r'locale',
+          wildcard: pattern,
+          caseSensitive: caseSensitive,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeIsEmpty() {
+  localeIsEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'locale',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'locale', value: ''),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      localeIsNotEmpty() {
+  localeIsNotEmpty() {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        property: r'locale',
-        value: '',
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(property: r'locale', value: ''),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      themeModeIndexEqualTo(int value) {
+  themeModeIndexEqualTo(int value) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.equalTo(
-        property: r'themeModeIndex',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.equalTo(property: r'themeModeIndex', value: value),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      themeModeIndexGreaterThan(
-    int value, {
-    bool include = false,
-  }) {
+  themeModeIndexGreaterThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.greaterThan(
-        include: include,
-        property: r'themeModeIndex',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.greaterThan(
+          include: include,
+          property: r'themeModeIndex',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      themeModeIndexLessThan(
-    int value, {
-    bool include = false,
-  }) {
+  themeModeIndexLessThan(int value, {bool include = false}) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.lessThan(
-        include: include,
-        property: r'themeModeIndex',
-        value: value,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.lessThan(
+          include: include,
+          property: r'themeModeIndex',
+          value: value,
+        ),
+      );
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterFilterCondition>
-      themeModeIndexBetween(
+  themeModeIndexBetween(
     int lower,
     int upper, {
     bool includeLower = true,
     bool includeUpper = true,
   }) {
     return QueryBuilder.apply(this, (query) {
-      return query.addFilterCondition(FilterCondition.between(
-        property: r'themeModeIndex',
-        lower: lower,
-        includeLower: includeLower,
-        upper: upper,
-        includeUpper: includeUpper,
-      ));
+      return query.addFilterCondition(
+        FilterCondition.between(
+          property: r'themeModeIndex',
+          lower: lower,
+          includeLower: includeLower,
+          upper: upper,
+          includeUpper: includeUpper,
+        ),
+      );
     });
   }
 }
@@ -712,84 +721,84 @@ extension SettingsIsarModelQueryLinks
 extension SettingsIsarModelQuerySortBy
     on QueryBuilder<SettingsIsarModel, SettingsIsarModel, QSortBy> {
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByCurrencyCode() {
+  sortByCurrencyCode() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByCurrencyCodeDesc() {
+  sortByCurrencyCodeDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByIsBiometricLockEnabled() {
+  sortByIsBiometricLockEnabled() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isBiometricLockEnabled', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByIsBiometricLockEnabledDesc() {
+  sortByIsBiometricLockEnabledDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isBiometricLockEnabled', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByIsFirstLaunch() {
+  sortByIsFirstLaunch() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isFirstLaunch', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByIsFirstLaunchDesc() {
+  sortByIsFirstLaunchDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isFirstLaunch', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByLastBackupAt() {
+  sortByLastBackupAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastBackupAt', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByLastBackupAtDesc() {
+  sortByLastBackupAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastBackupAt', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByLocale() {
+  sortByLocale() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'locale', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByLocaleDesc() {
+  sortByLocaleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'locale', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByThemeModeIndex() {
+  sortByThemeModeIndex() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'themeModeIndex', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      sortByThemeModeIndexDesc() {
+  sortByThemeModeIndexDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'themeModeIndex', Sort.desc);
     });
@@ -799,14 +808,14 @@ extension SettingsIsarModelQuerySortBy
 extension SettingsIsarModelQuerySortThenBy
     on QueryBuilder<SettingsIsarModel, SettingsIsarModel, QSortThenBy> {
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByCurrencyCode() {
+  thenByCurrencyCode() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByCurrencyCodeDesc() {
+  thenByCurrencyCodeDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'currencyCode', Sort.desc);
     });
@@ -819,77 +828,77 @@ extension SettingsIsarModelQuerySortThenBy
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByIdDesc() {
+  thenByIdDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'id', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByIsBiometricLockEnabled() {
+  thenByIsBiometricLockEnabled() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isBiometricLockEnabled', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByIsBiometricLockEnabledDesc() {
+  thenByIsBiometricLockEnabledDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isBiometricLockEnabled', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByIsFirstLaunch() {
+  thenByIsFirstLaunch() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isFirstLaunch', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByIsFirstLaunchDesc() {
+  thenByIsFirstLaunchDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'isFirstLaunch', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByLastBackupAt() {
+  thenByLastBackupAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastBackupAt', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByLastBackupAtDesc() {
+  thenByLastBackupAtDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'lastBackupAt', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByLocale() {
+  thenByLocale() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'locale', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByLocaleDesc() {
+  thenByLocaleDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'locale', Sort.desc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByThemeModeIndex() {
+  thenByThemeModeIndex() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'themeModeIndex', Sort.asc);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QAfterSortBy>
-      thenByThemeModeIndexDesc() {
+  thenByThemeModeIndexDesc() {
     return QueryBuilder.apply(this, (query) {
       return query.addSortBy(r'themeModeIndex', Sort.desc);
     });
@@ -899,42 +908,42 @@ extension SettingsIsarModelQuerySortThenBy
 extension SettingsIsarModelQueryWhereDistinct
     on QueryBuilder<SettingsIsarModel, SettingsIsarModel, QDistinct> {
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QDistinct>
-      distinctByCurrencyCode({bool caseSensitive = true}) {
+  distinctByCurrencyCode({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'currencyCode', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QDistinct>
-      distinctByIsBiometricLockEnabled() {
+  distinctByIsBiometricLockEnabled() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'isBiometricLockEnabled');
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QDistinct>
-      distinctByIsFirstLaunch() {
+  distinctByIsFirstLaunch() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'isFirstLaunch');
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QDistinct>
-      distinctByLastBackupAt() {
+  distinctByLastBackupAt() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'lastBackupAt');
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QDistinct>
-      distinctByLocale({bool caseSensitive = true}) {
+  distinctByLocale({bool caseSensitive = true}) {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'locale', caseSensitive: caseSensitive);
     });
   }
 
   QueryBuilder<SettingsIsarModel, SettingsIsarModel, QDistinct>
-      distinctByThemeModeIndex() {
+  distinctByThemeModeIndex() {
     return QueryBuilder.apply(this, (query) {
       return query.addDistinctBy(r'themeModeIndex');
     });
@@ -950,28 +959,28 @@ extension SettingsIsarModelQueryProperty
   }
 
   QueryBuilder<SettingsIsarModel, String, QQueryOperations>
-      currencyCodeProperty() {
+  currencyCodeProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'currencyCode');
     });
   }
 
   QueryBuilder<SettingsIsarModel, bool, QQueryOperations>
-      isBiometricLockEnabledProperty() {
+  isBiometricLockEnabledProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'isBiometricLockEnabled');
     });
   }
 
   QueryBuilder<SettingsIsarModel, bool, QQueryOperations>
-      isFirstLaunchProperty() {
+  isFirstLaunchProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'isFirstLaunch');
     });
   }
 
   QueryBuilder<SettingsIsarModel, DateTime?, QQueryOperations>
-      lastBackupAtProperty() {
+  lastBackupAtProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'lastBackupAt');
     });
@@ -984,7 +993,7 @@ extension SettingsIsarModelQueryProperty
   }
 
   QueryBuilder<SettingsIsarModel, int, QQueryOperations>
-      themeModeIndexProperty() {
+  themeModeIndexProperty() {
     return QueryBuilder.apply(this, (query) {
       return query.addPropertyName(r'themeModeIndex');
     });

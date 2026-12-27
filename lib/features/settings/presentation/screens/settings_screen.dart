@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,11 +20,13 @@ class SettingsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final settings = ref.watch(settingsStreamProvider).valueOrNull;
+    final settings = ref.watch(settingsStreamProvider).value;
     final currency = ref.watch(currencyCodeProvider);
     final symbol = CurrencyFormatter.symbol(currency);
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textSecondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
     final authState = ref.watch(authControllerProvider);
     final user = authState.user;
 
@@ -36,7 +38,11 @@ class SettingsScreen extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.base, AppSpacing.base, AppSpacing.base, 0),
+                  AppSpacing.base,
+                  AppSpacing.base,
+                  AppSpacing.base,
+                  0,
+                ),
                 child: Text('Settings', style: theme.textTheme.headlineMedium),
               ),
             ),
@@ -45,7 +51,11 @@ class SettingsScreen extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.base, AppSpacing.lg, AppSpacing.base, 0),
+                  AppSpacing.base,
+                  AppSpacing.lg,
+                  AppSpacing.base,
+                  0,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: surface,
@@ -75,8 +85,9 @@ class SettingsScreen extends ConsumerWidget {
                                         height: 52,
                                         decoration: BoxDecoration(
                                           shape: BoxShape.circle,
-                                          color: AppColors.teal
-                                              .withValues(alpha: 0.2),
+                                          color: AppColors.teal.withValues(
+                                            alpha: 0.2,
+                                          ),
                                         ),
                                         child: (user.photoUrl != null)
                                             ? Image.network(
@@ -84,35 +95,40 @@ class SettingsScreen extends ConsumerWidget {
                                                 width: 52,
                                                 height: 52,
                                                 fit: BoxFit.cover,
-                                                errorBuilder: (context, error,
-                                                        stackTrace) =>
-                                                    Center(
-                                                  child: Text(
-                                                    (user.name?.isNotEmpty ==
-                                                                true
-                                                            ? user.name![0]
-                                                            : user.email
-                                                                    .isNotEmpty
+                                                errorBuilder:
+                                                    (
+                                                      context,
+                                                      error,
+                                                      stackTrace,
+                                                    ) => Center(
+                                                      child: Text(
+                                                        (user.name?.isNotEmpty ==
+                                                                    true
+                                                                ? user.name![0]
+                                                                : user
+                                                                      .email
+                                                                      .isNotEmpty
                                                                 ? user.email[0]
                                                                 : 'U')
-                                                        .toUpperCase(),
-                                                    style: const TextStyle(
-                                                      color: AppColors.teal,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      fontSize: 20,
+                                                            .toUpperCase(),
+                                                        style: const TextStyle(
+                                                          color: AppColors.teal,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          fontSize: 20,
+                                                        ),
+                                                      ),
                                                     ),
-                                                  ),
-                                                ),
                                               )
                                             : Center(
                                                 child: Text(
                                                   (user.name?.isNotEmpty == true
                                                           ? user.name![0]
-                                                          : user.email
-                                                                  .isNotEmpty
-                                                              ? user.email[0]
-                                                              : 'U')
+                                                          : user
+                                                                .email
+                                                                .isNotEmpty
+                                                          ? user.email[0]
+                                                          : 'U')
                                                       .toUpperCase(),
                                                   style: const TextStyle(
                                                     color: AppColors.teal,
@@ -135,10 +151,12 @@ class SettingsScreen extends ConsumerWidget {
                                                 child: Text(
                                                   user.name ?? 'Owly User',
                                                   style: theme
-                                                      .textTheme.titleMedium
+                                                      .textTheme
+                                                      .titleMedium
                                                       ?.copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                      ),
                                                   maxLines: 1,
                                                   overflow:
                                                       TextOverflow.ellipsis,
@@ -148,9 +166,9 @@ class SettingsScreen extends ConsumerWidget {
                                               Container(
                                                 padding:
                                                     const EdgeInsets.symmetric(
-                                                  horizontal: 6,
-                                                  vertical: 2,
-                                                ),
+                                                      horizontal: 6,
+                                                      vertical: 2,
+                                                    ),
                                                 decoration: BoxDecoration(
                                                   color: AppColors.teal
                                                       .withValues(alpha: 0.15),
@@ -172,7 +190,9 @@ class SettingsScreen extends ConsumerWidget {
                                           Text(
                                             user.email,
                                             style: theme.textTheme.bodySmall
-                                                ?.copyWith(color: textSecondary),
+                                                ?.copyWith(
+                                                  color: textSecondary,
+                                                ),
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                           ),
@@ -195,8 +215,9 @@ class SettingsScreen extends ConsumerWidget {
                                         borderRadius: BorderRadius.circular(16),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: AppColors.coral
-                                                .withValues(alpha: 0.2),
+                                            color: AppColors.coral.withValues(
+                                              alpha: 0.2,
+                                            ),
                                             blurRadius: 12,
                                             offset: const Offset(0, 4),
                                           ),
@@ -220,14 +241,16 @@ class SettingsScreen extends ConsumerWidget {
                                             'Create Account',
                                             style: theme.textTheme.titleMedium
                                                 ?.copyWith(
-                                                    fontWeight:
-                                                        FontWeight.bold),
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                           ),
                                           const SizedBox(height: 2),
                                           Text(
                                             'Sign up to backup & sync your data',
                                             style: theme.textTheme.bodySmall
-                                                ?.copyWith(color: textSecondary),
+                                                ?.copyWith(
+                                                  color: textSecondary,
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -252,16 +275,26 @@ class SettingsScreen extends ConsumerWidget {
               SliverToBoxAdapter(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(
-                      AppSpacing.base, AppSpacing.xl, AppSpacing.base, AppSpacing.sm),
-                  child: Text('Account',
-                      style: theme.textTheme.labelSmall?.copyWith(
-                          color: textSecondary, letterSpacing: 0.8)),
+                    AppSpacing.base,
+                    AppSpacing.xl,
+                    AppSpacing.base,
+                    AppSpacing.sm,
+                  ),
+                  child: Text(
+                    'Account',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: textSecondary,
+                      letterSpacing: 0.8,
+                    ),
+                  ),
                 ),
               ),
 
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.base,
+                  ),
                   child: Container(
                     decoration: BoxDecoration(
                       color: surface,
@@ -282,16 +315,26 @@ class SettingsScreen extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.base, AppSpacing.xl, AppSpacing.base, AppSpacing.sm),
-                child: Text('Appearance',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                        color: textSecondary, letterSpacing: 0.8)),
+                  AppSpacing.base,
+                  AppSpacing.xl,
+                  AppSpacing.base,
+                  AppSpacing.sm,
+                ),
+                child: Text(
+                  'Appearance',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: textSecondary,
+                    letterSpacing: 0.8,
+                  ),
+                ),
               ),
             ),
 
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.base,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: surface,
@@ -300,19 +343,24 @@ class SettingsScreen extends ConsumerWidget {
                   child: Column(
                     children: [
                       _SettingsTile(
-                        icon: switch (settings?.themeMode ?? AppThemeMode.system) {
+                        icon: switch (settings?.themeMode ??
+                            AppThemeMode.system) {
                           AppThemeMode.system => Icons.brightness_auto_rounded,
                           AppThemeMode.light => Icons.light_mode_rounded,
                           AppThemeMode.dark => Icons.dark_mode_rounded,
                         },
                         title: 'Theme',
-                        subtitle: switch (settings?.themeMode ?? AppThemeMode.system) {
+                        subtitle: switch (settings?.themeMode ??
+                            AppThemeMode.system) {
                           AppThemeMode.system => 'System Default',
                           AppThemeMode.light => 'Light Theme',
                           AppThemeMode.dark => 'Dark Theme',
                         },
                         onTap: () => _showThemePicker(
-                            context, ref, settings?.themeMode ?? AppThemeMode.system),
+                          context,
+                          ref,
+                          settings?.themeMode ?? AppThemeMode.system,
+                        ),
                       ),
                     ],
                   ),
@@ -324,16 +372,26 @@ class SettingsScreen extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.base, AppSpacing.xl, AppSpacing.base, AppSpacing.sm),
-                child: Text('Currency & Region',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                        color: textSecondary, letterSpacing: 0.8)),
+                  AppSpacing.base,
+                  AppSpacing.xl,
+                  AppSpacing.base,
+                  AppSpacing.sm,
+                ),
+                child: Text(
+                  'Currency & Region',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: textSecondary,
+                    letterSpacing: 0.8,
+                  ),
+                ),
               ),
             ),
 
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.base,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: surface,
@@ -344,8 +402,14 @@ class SettingsScreen extends ConsumerWidget {
                       _SettingsTile(
                         icon: Icons.public_rounded,
                         title: 'Default Currency',
-                        subtitle: _getCurrencySubtitle(settings?.currencyCode ?? 'USD'),
-                        onTap: () => _showCurrencyPicker(context, ref, settings?.currencyCode ?? 'USD'),
+                        subtitle: _getCurrencySubtitle(
+                          settings?.currencyCode ?? 'USD',
+                        ),
+                        onTap: () => _showCurrencyPicker(
+                          context,
+                          ref,
+                          settings?.currencyCode ?? 'USD',
+                        ),
                       ),
                     ],
                   ),
@@ -357,16 +421,26 @@ class SettingsScreen extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.base, AppSpacing.xl, AppSpacing.base, AppSpacing.sm),
-                child: Text('Data',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                        color: textSecondary, letterSpacing: 0.8)),
+                  AppSpacing.base,
+                  AppSpacing.xl,
+                  AppSpacing.base,
+                  AppSpacing.sm,
+                ),
+                child: Text(
+                  'Data',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: textSecondary,
+                    letterSpacing: 0.8,
+                  ),
+                ),
               ),
             ),
 
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.base,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: surface,
@@ -377,7 +451,8 @@ class SettingsScreen extends ConsumerWidget {
                       _SettingsTile(
                         icon: Icons.category_outlined,
                         title: 'Manage Categories',
-                        onTap: () => context.push(RouteNames.categoryManagement),
+                        onTap: () =>
+                            context.push(RouteNames.categoryManagement),
                       ),
                       _SettingsTile(
                         icon: Icons.savings_outlined,
@@ -393,12 +468,16 @@ class SettingsScreen extends ConsumerWidget {
                         icon: Icons.download_outlined,
                         title: 'Export Data',
                         onTap: () async {
-                          final expenses = ref.read(allExpensesStreamProvider).valueOrNull ?? [];
-                          final categories = ref.read(categoriesStreamProvider).valueOrNull ?? [];
+                          final expenses =
+                              ref.read(allExpensesStreamProvider).value ?? [];
+                          final categories =
+                              ref.read(categoriesStreamProvider).value ?? [];
                           if (expenses.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('No transactions available to export.'),
+                                content: Text(
+                                  'No transactions available to export.',
+                                ),
                                 behavior: SnackBarBehavior.floating,
                               ),
                             );
@@ -421,16 +500,26 @@ class SettingsScreen extends ConsumerWidget {
             SliverToBoxAdapter(
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.base, AppSpacing.xl, AppSpacing.base, AppSpacing.sm),
-                child: Text('About',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                        color: textSecondary, letterSpacing: 0.8)),
+                  AppSpacing.base,
+                  AppSpacing.xl,
+                  AppSpacing.base,
+                  AppSpacing.sm,
+                ),
+                child: Text(
+                  'About',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: textSecondary,
+                    letterSpacing: 0.8,
+                  ),
+                ),
               ),
             ),
 
             SliverToBoxAdapter(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.base),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.base,
+                ),
                 child: Container(
                   decoration: BoxDecoration(
                     color: surface,
@@ -509,7 +598,11 @@ class SettingsScreen extends ConsumerWidget {
     return '${match.$4} ${match.$2} (${match.$3})';
   }
 
-  void _showThemePicker(BuildContext context, WidgetRef ref, AppThemeMode currentMode) {
+  void _showThemePicker(
+    BuildContext context,
+    WidgetRef ref,
+    AppThemeMode currentMode,
+  ) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -598,16 +691,16 @@ class SettingsScreen extends ConsumerWidget {
                         decoration: BoxDecoration(
                           color: isSelected
                               ? (isDark
-                                  ? AppColors.teal.withValues(alpha: 0.12)
-                                  : AppColors.coral.withValues(alpha: 0.08))
+                                    ? AppColors.teal.withValues(alpha: 0.12)
+                                    : AppColors.coral.withValues(alpha: 0.08))
                               : Colors.transparent,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
                             color: isSelected
                                 ? (isDark ? AppColors.teal : AppColors.coral)
                                 : (isDark
-                                    ? AppColors.darkDivider
-                                    : AppColors.lightDivider),
+                                      ? AppColors.darkDivider
+                                      : AppColors.lightDivider),
                             width: isSelected ? 1.5 : 1,
                           ),
                         ),
@@ -619,22 +712,28 @@ class SettingsScreen extends ConsumerWidget {
                               decoration: BoxDecoration(
                                 color: isSelected
                                     ? (isDark
-                                        ? AppColors.teal
-                                            .withValues(alpha: 0.2)
-                                        : AppColors.coral
-                                            .withValues(alpha: 0.15))
+                                          ? AppColors.teal.withValues(
+                                              alpha: 0.2,
+                                            )
+                                          : AppColors.coral.withValues(
+                                              alpha: 0.15,
+                                            ))
                                     : (isDark
-                                        ? Colors.white.withValues(alpha: 0.05)
-                                        : Colors.black.withValues(alpha: 0.04)),
+                                          ? Colors.white.withValues(alpha: 0.05)
+                                          : Colors.black.withValues(
+                                              alpha: 0.04,
+                                            )),
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Icon(
                                 icon,
                                 color: isSelected
-                                    ? (isDark ? AppColors.teal : AppColors.coral)
+                                    ? (isDark
+                                          ? AppColors.teal
+                                          : AppColors.coral)
                                     : (isDark
-                                        ? Colors.white70
-                                        : Colors.black54),
+                                          ? Colors.white70
+                                          : Colors.black54),
                                 size: 22,
                               ),
                             ),
@@ -652,11 +751,11 @@ class SettingsScreen extends ConsumerWidget {
                                       fontSize: 15,
                                       color: isSelected
                                           ? (isDark
-                                              ? AppColors.teal
-                                              : AppColors.coral)
+                                                ? AppColors.teal
+                                                : AppColors.coral)
                                           : (isDark
-                                              ? Colors.white
-                                              : Colors.black87),
+                                                ? Colors.white
+                                                : Colors.black87),
                                     ),
                                   ),
                                   const SizedBox(height: 2),
@@ -675,8 +774,9 @@ class SettingsScreen extends ConsumerWidget {
                             if (isSelected)
                               Icon(
                                 Icons.check_circle_rounded,
-                                color:
-                                    isDark ? AppColors.teal : AppColors.coral,
+                                color: isDark
+                                    ? AppColors.teal
+                                    : AppColors.coral,
                                 size: 22,
                               ),
                           ],
@@ -694,7 +794,11 @@ class SettingsScreen extends ConsumerWidget {
     );
   }
 
-  void _showCurrencyPicker(BuildContext context, WidgetRef ref, String currentCode) {
+  void _showCurrencyPicker(
+    BuildContext context,
+    WidgetRef ref,
+    String currentCode,
+  ) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
@@ -731,13 +835,17 @@ class SettingsScreen extends ConsumerWidget {
                 const SizedBox(height: 16),
                 Text(
                   'Currency & Region',
-                  style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   'Select your default regional currency',
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                    color: isDark
+                        ? AppColors.darkTextSecondary
+                        : AppColors.lightTextSecondary,
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -746,48 +854,68 @@ class SettingsScreen extends ConsumerWidget {
                     controller: scrollController,
                     padding: const EdgeInsets.only(bottom: 24),
                     itemCount: _allCurrencies.length,
-                    separatorBuilder: (_, __) => Divider(
+                    separatorBuilder: (_, _) => Divider(
                       height: 1,
-                      color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.05),
+                      color: isDark
+                          ? Colors.white.withValues(alpha: 0.05)
+                          : Colors.black.withValues(alpha: 0.05),
                     ),
                     itemBuilder: (context, index) {
                       final c = _allCurrencies[index];
                       final isSelected = c.$1 == currentCode;
                       return ListTile(
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
                         leading: Container(
                           width: 44,
                           height: 44,
                           decoration: BoxDecoration(
                             color: isSelected
                                 ? AppColors.teal.withValues(alpha: 0.15)
-                                : (isDark ? Colors.white.withValues(alpha: 0.05) : Colors.black.withValues(alpha: 0.04)),
+                                : (isDark
+                                      ? Colors.white.withValues(alpha: 0.05)
+                                      : Colors.black.withValues(alpha: 0.04)),
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Center(
-                            child: Text(c.$4, style: const TextStyle(fontSize: 20)),
+                            child: Text(
+                              c.$4,
+                              style: const TextStyle(fontSize: 20),
+                            ),
                           ),
                         ),
                         title: Text(
                           c.$2,
                           style: TextStyle(
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
+                            fontWeight: isSelected
+                                ? FontWeight.bold
+                                : FontWeight.w500,
                             color: isSelected ? AppColors.teal : null,
                           ),
                         ),
                         subtitle: Text('${c.$1} • ${c.$3}'),
                         trailing: isSelected
-                            ? const Icon(Icons.check_circle_rounded, color: AppColors.teal, size: 22)
+                            ? const Icon(
+                                Icons.check_circle_rounded,
+                                color: AppColors.teal,
+                                size: 22,
+                              )
                             : Text(
                                 c.$3,
                                 style: TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.bold,
-                                  color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary,
+                                  color: isDark
+                                      ? AppColors.darkTextSecondary
+                                      : AppColors.lightTextSecondary,
                                 ),
                               ),
                         onTap: () async {
-                          await ref.read(settingsRepositoryProvider).updateCurrency(c.$1, 'en_US');
+                          await ref
+                              .read(settingsRepositoryProvider)
+                              .updateCurrency(c.$1, 'en_US');
                           if (ctx.mounted) Navigator.pop(ctx);
                         },
                       );
@@ -820,21 +948,21 @@ class _SettingsTile extends StatelessWidget {
     required this.icon,
     required this.title,
     this.subtitle,
-    this.trailing,
     this.onTap,
   });
 
   final IconData icon;
   final String title;
   final String? subtitle;
-  final Widget? trailing;
   final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final textSecondary = isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return Material(
       type: MaterialType.transparency,
@@ -842,14 +970,16 @@ class _SettingsTile extends StatelessWidget {
         leading: Icon(icon, color: AppColors.coral, size: 22),
         title: Text(title, style: theme.textTheme.bodyLarge),
         subtitle: subtitle != null
-            ? Text(subtitle!,
-                style: theme.textTheme.bodySmall?.copyWith(color: textSecondary))
+            ? Text(
+                subtitle!,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: textSecondary,
+                ),
+              )
             : null,
-        trailing: trailing ??
-            (onTap != null
-                ? Icon(Icons.chevron_right,
-                    color: textSecondary, size: 20)
-                : null),
+        trailing: onTap != null
+            ? Icon(Icons.chevron_right, color: textSecondary, size: 20)
+            : null,
         onTap: onTap,
         shape: RoundedRectangleBorder(borderRadius: AppRadii.lgRadius),
       ),
@@ -880,7 +1010,7 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
   Future<void> _handleFileImport() async {
     setState(() => _isLoading = true);
     final isar = widget.ref.read(isarProvider);
-    final categories = widget.ref.read(categoriesStreamProvider).valueOrNull ?? [];
+    final categories = widget.ref.read(categoriesStreamProvider).value ?? [];
 
     final result = await DataImporter.pickAndImport(
       isar: isar,
@@ -910,7 +1040,7 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
 
     setState(() => _isLoading = true);
     final isar = widget.ref.read(isarProvider);
-    final categories = widget.ref.read(categoriesStreamProvider).valueOrNull ?? [];
+    final categories = widget.ref.read(categoriesStreamProvider).value ?? [];
 
     final result = await DataImporter.importFromCsvString(
       csvString: text,
@@ -931,7 +1061,11 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
         SnackBar(
           content: Row(
             children: [
-              const Icon(Icons.check_circle_outline, color: Colors.white, size: 20),
+              const Icon(
+                Icons.check_circle_outline,
+                color: Colors.white,
+                size: 20,
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -952,9 +1086,7 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
               const Icon(Icons.error_outline, color: Colors.white, size: 20),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  result.errorMessage ?? 'Failed to import data.',
-                ),
+                child: Text(result.errorMessage ?? 'Failed to import data.'),
               ),
             ],
           ),
@@ -970,8 +1102,9 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return Container(
       decoration: BoxDecoration(
@@ -1005,13 +1138,16 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
               ),
               Text(
                 'Import Transactions',
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.bold),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
               ),
               const SizedBox(height: 4),
               Text(
                 'Import expenses and income from any CSV file or text',
-                style: theme.textTheme.bodySmall?.copyWith(color: textSecondary),
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: textSecondary,
+                ),
               ),
               const SizedBox(height: AppSpacing.lg),
 
@@ -1061,14 +1197,16 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
                             children: [
                               Text(
                                 'Select CSV File',
-                                style: theme.textTheme.titleMedium
-                                    ?.copyWith(fontWeight: FontWeight.w600),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 'Choose .csv or .txt file from device',
-                                style: theme.textTheme.bodySmall
-                                    ?.copyWith(color: textSecondary),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: textSecondary,
+                                ),
                               ),
                             ],
                           ),
@@ -1097,7 +1235,9 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
                           : Colors.black.withValues(alpha: 0.02),
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                        color: isDark
+                            ? AppColors.darkDivider
+                            : AppColors.lightDivider,
                       ),
                     ),
                     child: Row(
@@ -1124,14 +1264,16 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
                             children: [
                               Text(
                                 'Paste CSV Text',
-                                style: theme.textTheme.titleMedium
-                                    ?.copyWith(fontWeight: FontWeight.w600),
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
                               const SizedBox(height: 2),
                               Text(
                                 'Directly paste table or spreadsheet rows',
-                                style: theme.textTheme.bodySmall
-                                    ?.copyWith(color: textSecondary),
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: textSecondary,
+                                ),
                               ),
                             ],
                           ),
@@ -1152,10 +1294,12 @@ class _ImportDataSheetState extends State<_ImportDataSheet> {
                   TextField(
                     controller: _textController,
                     maxLines: 5,
-                    style: const TextStyle(fontSize: 13, fontFamily: 'monospace'),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontFamily: 'monospace',
+                    ),
                     decoration: InputDecoration(
-                      hintText:
-                          'Date,Title,Type,Category,Amount\n2026-08-20,Coffee,expense,Food,4.50',
+                      hintText: 'Date,Title,Type,Category,Amount\n2026-08-20,Coffee,expense,Food,4.50',
                       hintStyle: TextStyle(
                         color: textSecondary.withValues(alpha: 0.6),
                         fontSize: 12,

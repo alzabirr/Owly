@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -29,7 +30,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     {'code': 'EUR', 'symbol': '€', 'flag': '🇪🇺', 'name': 'Euro'},
     {'code': 'GBP', 'symbol': '£', 'flag': '🇬🇧', 'name': 'British Pound'},
     {'code': 'CAD', 'symbol': 'C\$', 'flag': '🇨🇦', 'name': 'Canadian Dollar'},
-    {'code': 'AUD', 'symbol': 'A\$', 'flag': '🇦🇺', 'name': 'Australian Dollar'},
+    {
+      'code': 'AUD',
+      'symbol': 'A\$',
+      'flag': '🇦🇺',
+      'name': 'Australian Dollar',
+    },
     {'code': 'INR', 'symbol': '₹', 'flag': '🇮🇳', 'name': 'Indian Rupee'},
     {'code': 'PKR', 'symbol': 'Rs', 'flag': '🇵🇰', 'name': 'Pakistani Rupee'},
     {'code': 'AED', 'symbol': 'د.إ', 'flag': '🇦🇪', 'name': 'UAE Dirham'},
@@ -38,21 +44,51 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     {'code': 'KWD', 'symbol': 'KD', 'flag': '🇰🇼', 'name': 'Kuwaiti Dinar'},
     {'code': 'OMR', 'symbol': 'OMR', 'flag': '🇴🇲', 'name': 'Omani Rial'},
     {'code': 'BHD', 'symbol': 'BD', 'flag': '🇧🇭', 'name': 'Bahraini Dinar'},
-    {'code': 'MYR', 'symbol': 'RM', 'flag': '🇲🇾', 'name': 'Malaysian Ringgit'},
-    {'code': 'SGD', 'symbol': 'S\$', 'flag': '🇸🇬', 'name': 'Singapore Dollar'},
+    {
+      'code': 'MYR',
+      'symbol': 'RM',
+      'flag': '🇲🇾',
+      'name': 'Malaysian Ringgit',
+    },
+    {
+      'code': 'SGD',
+      'symbol': 'S\$',
+      'flag': '🇸🇬',
+      'name': 'Singapore Dollar',
+    },
     {'code': 'JPY', 'symbol': '¥', 'flag': '🇯🇵', 'name': 'Japanese Yen'},
     {'code': 'CNY', 'symbol': '¥', 'flag': '🇨🇳', 'name': 'Chinese Yuan'},
     {'code': 'CHF', 'symbol': 'CHF', 'flag': '🇨🇭', 'name': 'Swiss Franc'},
-    {'code': 'HKD', 'symbol': 'HK\$', 'flag': '🇭🇰', 'name': 'Hong Kong Dollar'},
+    {
+      'code': 'HKD',
+      'symbol': 'HK\$',
+      'flag': '🇭🇰',
+      'name': 'Hong Kong Dollar',
+    },
     {'code': 'KRW', 'symbol': '₩', 'flag': '🇰🇷', 'name': 'South Korean Won'},
-    {'code': 'NZD', 'symbol': 'NZ\$', 'flag': '🇳🇿', 'name': 'New Zealand Dollar'},
-    {'code': 'IDR', 'symbol': 'Rp', 'flag': '🇮🇩', 'name': 'Indonesian Rupiah'},
+    {
+      'code': 'NZD',
+      'symbol': 'NZ\$',
+      'flag': '🇳🇿',
+      'name': 'New Zealand Dollar',
+    },
+    {
+      'code': 'IDR',
+      'symbol': 'Rp',
+      'flag': '🇮🇩',
+      'name': 'Indonesian Rupiah',
+    },
     {'code': 'THB', 'symbol': '฿', 'flag': '🇹🇭', 'name': 'Thai Baht'},
     {'code': 'PHP', 'symbol': '₱', 'flag': '🇵🇭', 'name': 'Philippine Peso'},
     {'code': 'VND', 'symbol': '₫', 'flag': '🇻🇳', 'name': 'Vietnamese Dong'},
     {'code': 'BRL', 'symbol': 'R\$', 'flag': '🇧🇷', 'name': 'Brazilian Real'},
     {'code': 'MXN', 'symbol': 'Mex\$', 'flag': '🇲🇽', 'name': 'Mexican Peso'},
-    {'code': 'ZAR', 'symbol': 'R', 'flag': '🇿🇦', 'name': 'South African Rand'},
+    {
+      'code': 'ZAR',
+      'symbol': 'R',
+      'flag': '🇿🇦',
+      'name': 'South African Rand',
+    },
     {'code': 'EGP', 'symbol': 'E£', 'flag': '🇪🇬', 'name': 'Egyptian Pound'},
     {'code': 'NGN', 'symbol': '₦', 'flag': '🇳🇬', 'name': 'Nigerian Naira'},
     {'code': 'TRY', 'symbol': '₺', 'flag': '🇹🇷', 'name': 'Turkish Lira'},
@@ -83,7 +119,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
     final settingsRepo = ref.read(settingsRepositoryProvider);
     final currentSettings =
-        ref.read(settingsStreamProvider).valueOrNull ?? AppSettings.defaults;
+        ref.read(settingsStreamProvider).value ?? AppSettings.defaults;
 
     await settingsRepo.save(
       currentSettings.copyWith(
@@ -119,8 +155,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     final isDark = theme.brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: SafeArea(
         child: Column(
           children: [
@@ -167,8 +204,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                           color: isActive
                               ? AppColors.coral
                               : (isDark
-                                  ? Colors.white.withValues(alpha: 0.15)
-                                  : Colors.black.withValues(alpha: 0.12)),
+                                    ? Colors.white.withValues(alpha: 0.15)
+                                    : Colors.black.withValues(alpha: 0.12)),
                           borderRadius: BorderRadius.circular(4),
                         ),
                       );
@@ -278,9 +315,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
             decoration: BoxDecoration(
-              color: isDark
-                  ? const Color(0xFF1E2126)
-                  : Colors.white,
+              color: isDark ? const Color(0xFF1E2126) : Colors.white,
               borderRadius: BorderRadius.circular(18),
               border: Border.all(
                 color: AppColors.teal.withValues(alpha: 0.5),
@@ -342,11 +377,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     color: AppColors.teal,
                     shape: BoxShape.circle,
                   ),
-                  child: const Icon(
-                    Icons.check,
-                    color: Colors.white,
-                    size: 14,
-                  ),
+                  child: const Icon(Icons.check, color: Colors.white, size: 14),
                 ),
               ],
             ),
@@ -358,9 +389,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           Container(
             height: 48,
             decoration: BoxDecoration(
-              color: isDark
-                  ? const Color(0xFF22262C)
-                  : const Color(0xFFF1F4F6),
+              color: isDark ? const Color(0xFF22262C) : const Color(0xFFF1F4F6),
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
                 color: isDark
@@ -426,9 +455,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           Expanded(
             child: Container(
               decoration: BoxDecoration(
-                color: isDark
-                    ? const Color(0xFF181A1D)
-                    : Colors.white,
+                color: isDark ? const Color(0xFF181A1D) : Colors.white,
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(
                   color: isDark
@@ -442,7 +469,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.symmetric(vertical: 4),
                   itemCount: filteredCurrencies.length,
-                  separatorBuilder: (_, __) => Divider(
+                  separatorBuilder: (_, _) => Divider(
                     height: 1,
                     color: isDark
                         ? Colors.white.withValues(alpha: 0.04)
@@ -466,8 +493,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                         c['name']!,
                         style: TextStyle(
                           fontSize: 13,
-                          fontWeight:
-                              isSelected ? FontWeight.bold : FontWeight.w500,
+                          fontWeight: isSelected
+                              ? FontWeight.bold
+                              : FontWeight.w500,
                           color: isSelected ? AppColors.teal : null,
                         ),
                       ),

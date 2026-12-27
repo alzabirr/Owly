@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/bootstrap.dart';
@@ -25,8 +25,9 @@ void main() async {
 
     final String initialLocation;
     if (currentUser == null) {
-      initialLocation =
-          settings.isFirstLaunch ? RouteNames.onboarding : RouteNames.signup;
+      initialLocation = settings.isFirstLaunch
+          ? RouteNames.onboarding
+          : RouteNames.signup;
     } else {
       initialLocation = RouteNames.dashboard;
     }
@@ -53,7 +54,11 @@ void main() async {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(Icons.error_outline, size: 48, color: Color(0xFFFF6B5E)),
+                  const Icon(
+                    Icons.error_outline,
+                    size: 48,
+                    color: Color(0xFFFF6B5E),
+                  ),
                   const SizedBox(height: 16),
                   const Text(
                     'Unable to start Owly',

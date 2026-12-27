@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Maps string icon keys (stored in DB) to Flutter [IconData].
 /// Comprehensive registry with 120+ categorized icons.

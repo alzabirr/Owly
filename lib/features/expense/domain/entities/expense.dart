@@ -15,27 +15,27 @@ enum PaymentMethod {
 
 extension PaymentMethodLabel on PaymentMethod {
   String get label => switch (this) {
-        PaymentMethod.cash => 'Cash',
-        PaymentMethod.debitCard => 'Debit Card',
-        PaymentMethod.creditCard => 'Credit Card',
-        PaymentMethod.bankTransfer => 'Bank Transfer',
-        PaymentMethod.digitalWallet => 'Digital Wallet',
-        PaymentMethod.other => 'Other',
-      };
+    PaymentMethod.cash => 'Cash',
+    PaymentMethod.debitCard => 'Debit Card',
+    PaymentMethod.creditCard => 'Credit Card',
+    PaymentMethod.bankTransfer => 'Bank Transfer',
+    PaymentMethod.digitalWallet => 'Digital Wallet',
+    PaymentMethod.other => 'Other',
+  };
 
   String get iconKey => switch (this) {
-        PaymentMethod.cash => 'banknote',
-        PaymentMethod.debitCard => 'credit_card',
-        PaymentMethod.creditCard => 'credit_card',
-        PaymentMethod.bankTransfer => 'landmark',
-        PaymentMethod.digitalWallet => 'smartphone',
-        PaymentMethod.other => 'more_horizontal',
-      };
+    PaymentMethod.cash => 'banknote',
+    PaymentMethod.debitCard => 'credit_card',
+    PaymentMethod.creditCard => 'credit_card',
+    PaymentMethod.bankTransfer => 'landmark',
+    PaymentMethod.digitalWallet => 'smartphone',
+    PaymentMethod.other => 'more_horizontal',
+  };
 }
 
 /// Domain entity for a transaction (both expense and income).
 @freezed
-class Expense with _$Expense {
+abstract class Expense with _$Expense {
   const factory Expense({
     required String id,
     required String title,

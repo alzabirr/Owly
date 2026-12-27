@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:spendra/core/constants/app_icons.dart';
 import 'package:spendra/core/theme/app_colors.dart';
@@ -60,15 +60,18 @@ class _CategoryChipState extends State<CategoryChip>
 
     final bg = widget.isSelected
         ? color.withValues(alpha: 0.18)
-        : (isDark ? AppColors.darkSurfaceElevated : AppColors.lightSurfaceElevated);
+        : (isDark
+              ? AppColors.darkSurfaceElevated
+              : AppColors.lightSurfaceElevated);
 
-    final borderColor =
-        widget.isSelected ? color : Colors.transparent;
+    final borderColor = widget.isSelected ? color : Colors.transparent;
 
-    final textColor =
-        widget.isSelected ? color : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
+    final textColor = widget.isSelected
+        ? color
+        : (isDark ? AppColors.darkTextPrimary : AppColors.lightTextPrimary);
 
-    final bool isBribe = widget.category.iconKey == 'bribe' ||
+    final bool isBribe =
+        widget.category.iconKey == 'bribe' ||
         widget.category.iconKey == 'shh' ||
         widget.category.iconKey == '🤫' ||
         widget.category.name.toLowerCase() == 'bribe';
@@ -79,10 +82,7 @@ class _CategoryChipState extends State<CategoryChip>
         onTap: _handleTap,
         child: AnimatedContainer(
           duration: const Duration(milliseconds: 150),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: 6.5,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6.5),
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(10),
@@ -104,8 +104,9 @@ class _CategoryChipState extends State<CategoryChip>
                 style: theme.textTheme.labelMedium?.copyWith(
                   color: textColor,
                   fontSize: 12.5,
-                  fontWeight:
-                      widget.isSelected ? FontWeight.w700 : FontWeight.w500,
+                  fontWeight: widget.isSelected
+                      ? FontWeight.w700
+                      : FontWeight.w500,
                 ),
               ),
             ],
@@ -118,11 +119,7 @@ class _CategoryChipState extends State<CategoryChip>
 
 /// Icon-only category avatar used in transaction tiles.
 class CategoryAvatar extends StatelessWidget {
-  const CategoryAvatar({
-    super.key,
-    required this.category,
-    this.size = 44,
-  });
+  const CategoryAvatar({super.key, required this.category, this.size = 44});
 
   final Category category;
   final double size;
@@ -131,7 +128,8 @@ class CategoryAvatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = AppColors.fromToken(category.colorToken);
     final icon = AppIcons.get(category.iconKey);
-    final bool isBribe = category.iconKey == 'bribe' ||
+    final bool isBribe =
+        category.iconKey == 'bribe' ||
         category.iconKey == 'shh' ||
         category.iconKey == '🤫' ||
         category.name.toLowerCase() == 'bribe';

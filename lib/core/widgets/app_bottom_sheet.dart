@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendra/core/theme/app_colors.dart';
 import 'package:spendra/core/theme/app_radii.dart';
 import 'package:spendra/core/theme/app_spacing.dart';
@@ -34,11 +34,8 @@ class AppBottomSheet extends StatelessWidget {
       useRootNavigator: useRootNavigator,
       backgroundColor: Colors.transparent,
       useSafeArea: true,
-      builder: (_) => AppBottomSheet(
-        title: title,
-        trailing: trailing,
-        child: child,
-      ),
+      builder: (_) =>
+          AppBottomSheet(title: title, trailing: trailing, child: child),
     );
   }
 
@@ -64,9 +61,7 @@ class AppBottomSheet extends StatelessWidget {
               width: 36,
               height: 4,
               decoration: BoxDecoration(
-                color: isDark
-                    ? AppColors.darkDivider
-                    : AppColors.lightDivider,
+                color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
                 borderRadius: AppRadii.pillRadius,
               ),
             ),
@@ -83,11 +78,8 @@ class AppBottomSheet extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    title!,
-                    style: theme.textTheme.headlineSmall,
-                  ),
-                  if (trailing != null) trailing!,
+                  Text(title!, style: theme.textTheme.headlineSmall),
+                  ?trailing,
                 ],
               ),
             ),
@@ -95,7 +87,8 @@ class AppBottomSheet extends StatelessWidget {
           // Content
           Flexible(
             child: Padding(
-              padding: padding ??
+              padding:
+                  padding ??
                   const EdgeInsets.fromLTRB(
                     AppSpacing.xl,
                     AppSpacing.base,

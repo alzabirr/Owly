@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -202,12 +202,7 @@ const defaultExpenseCategories = [
     iconKey: 'family',
     colorToken: 'teal',
   ),
-  Category(
-    id: 'cat_pets',
-    name: 'Pets',
-    iconKey: 'pets',
-    colorToken: 'amber',
-  ),
+  Category(id: 'cat_pets', name: 'Pets', iconKey: 'pets', colorToken: 'amber'),
   Category(
     id: 'cat_savings_deposit',
     name: 'Savings',
@@ -467,8 +462,9 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
     setState(() {
       String current = _form.rawInput == '0' ? '' : _form.rawInput;
       if (key == 'DEL') {
-        current =
-            current.isEmpty ? '0' : current.substring(0, current.length - 1);
+        current = current.isEmpty
+            ? '0'
+            : current.substring(0, current.length - 1);
         if (current.isEmpty) {
           current = '0';
         }
@@ -492,16 +488,17 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
     if (!_form.isValid) return;
 
     final repo = ref.read(expenseRepositoryProvider);
-    final customCats = ref.read(categoriesStreamProvider).valueOrNull ?? [];
+    final customCats = ref.read(categoriesStreamProvider).value ?? [];
     final allCats = [
       ...defaultExpenseCategories,
       ...defaultIncomeCategories,
-      ...customCats
+      ...customCats,
     ];
-    final cat =
-        allCats.where((c) => c.id == _form.selectedCategoryId).firstOrNull;
+    final cat = allCats
+        .where((c) => c.id == _form.selectedCategoryId)
+        .firstOrNull;
 
-    final allExpenses = ref.read(allExpensesStreamProvider).valueOrNull ?? [];
+    final allExpenses = ref.read(allExpensesStreamProvider).value ?? [];
 
     // Calculate baseline balance excluding the current item being edited
     final baseIncome = allExpenses
@@ -523,25 +520,33 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
         showDialog(
           context: context,
           builder: (ctx) => AlertDialog(
-            backgroundColor:
-                isDark ? AppColors.darkSurface : AppColors.lightSurface,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+            backgroundColor: isDark
+                ? AppColors.darkSurface
+                : AppColors.lightSurface,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(20),
+            ),
             title: const Row(
               children: [
-                Icon(Icons.error_outline_rounded,
-                    color: Colors.redAccent, size: 24),
+                Icon(
+                  Icons.error_outline_rounded,
+                  color: Colors.redAccent,
+                  size: 24,
+                ),
                 SizedBox(width: 8),
-                Text('Insufficient Balance',
-                    style: TextStyle(fontWeight: FontWeight.bold)),
+                Text(
+                  'Insufficient Balance',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
               ],
             ),
             content: Text(
               'You do not have enough balance for this expense.\n\nAvailable Balance: $symbol${CurrencyFormatter.formatAmount(effectiveAvailableBalance.clamp(0, double.infinity))}\nExpense Amount: $symbol${CurrencyFormatter.formatAmount(_form.amount)}\n\nPlease add income first.',
               style: TextStyle(
-                  color: isDark
-                      ? AppColors.darkTextSecondary
-                      : AppColors.lightTextSecondary),
+                color: isDark
+                    ? AppColors.darkTextSecondary
+                    : AppColors.lightTextSecondary,
+              ),
             ),
             actions: [
               TextButton(
@@ -551,15 +556,19 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
               ElevatedButton(
                 onPressed: () {
                   Navigator.pop(ctx);
-                  setState(() => _form = _form.copyWith(
+                  setState(
+                    () => _form = _form.copyWith(
                       type: TransactionType.income,
-                      selectedCategoryId: 'cat_income_salary'));
+                      selectedCategoryId: 'cat_income_salary',
+                    ),
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.teal,
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10)),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
                 ),
                 child: const Text('+ Add Income'),
               ),
@@ -591,9 +600,10 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
       title: _form.title.isNotEmpty
           ? _form.title
           : (cat?.name ??
-              (_form.type == TransactionType.expense ? 'Expense' : 'Income')),
+                (_form.type == TransactionType.expense ? 'Expense' : 'Income')),
       amount: _form.amount,
-      categoryId: _form.selectedCategoryId ??
+      categoryId:
+          _form.selectedCategoryId ??
           (_form.type == TransactionType.expense
               ? 'cat_food_grocery'
               : 'cat_income_salary'),
@@ -619,7 +629,8 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
             ? effectiveAvailableBalance - _form.amount
             : effectiveAvailableBalance + _form.amount;
 
-        final isLowBalance = _form.type == TransactionType.expense &&
+        final isLowBalance =
+            _form.type == TransactionType.expense &&
             remainingBalance >= 0 &&
             (remainingBalance <= (baseIncome * 0.15).clamp(10.0, 500.0) ||
                 remainingBalance <= 20.0);
@@ -685,8 +696,8 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                     widget.editId != null
                         ? 'Transaction updated'
                         : (_form.type == TransactionType.expense
-                            ? 'Expense saved!'
-                            : 'Income saved!'),
+                              ? 'Expense saved!'
+                              : 'Income saved!'),
                   ),
                 ],
               ),
@@ -694,18 +705,15 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                   ? AppColors.coral
                   : AppColors.teal,
               behavior: SnackBarBehavior.floating,
-              shape: RoundedRectangleBorder(
-                borderRadius: AppRadii.mdRadius,
-              ),
+              shape: RoundedRectangleBorder(borderRadius: AppRadii.mdRadius),
             ),
           );
         }
       },
       failure: (err) {
         setState(() => _form = _form.copyWith(isSaving: false));
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(err.message)),
-        );
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(err.message)));
       },
     );
   }
@@ -724,16 +732,16 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
       return 0;
     }
 
-    final customCategories = (ref.watch(categoriesStreamProvider).valueOrNull ??
-            [])
-        .where((c) => !c.isDefault)
-        .toList()
-      ..sort((a, b) {
-        final tA = catTime(a);
-        final tB = catTime(b);
-        if (tA != tB) return tB.compareTo(tA);
-        return b.id.compareTo(a.id);
-      });
+    final customCategories =
+        (ref.watch(categoriesStreamProvider).value ?? [])
+            .where((c) => !c.isDefault)
+            .toList()
+          ..sort((a, b) {
+            final tA = catTime(a);
+            final tB = catTime(b);
+            if (tA != tB) return tB.compareTo(tA);
+            return b.id.compareTo(a.id);
+          });
     final customExpenseCategories = customCategories
         .where((c) => c.parentId != 'cat_income' && !c.id.contains('_inc_'))
         .toList();
@@ -741,18 +749,21 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
         .where((c) => c.parentId == 'cat_income' || c.id.contains('_inc_'))
         .toList();
 
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final surfaceColor =
-        isDark ? AppColors.darkSurface : AppColors.lightSurface;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
+    final surfaceColor = isDark
+        ? AppColors.darkSurface
+        : AppColors.lightSurface;
 
     final activeCategories = _form.type == TransactionType.expense
         ? [...customExpenseCategories, ...defaultExpenseCategories]
         : [...customIncomeCategories, ...defaultIncomeCategories];
 
     return Scaffold(
-      backgroundColor:
-          isDark ? AppColors.darkBackground : AppColors.lightBackground,
+      backgroundColor: isDark
+          ? AppColors.darkBackground
+          : AppColors.lightBackground,
       body: SafeArea(
         child: Column(
           children: [
@@ -773,8 +784,11 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                         color: AppColors.teal.withValues(alpha: 0.15),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.close,
-                          color: AppColors.teal, size: 18),
+                      child: const Icon(
+                        Icons.close,
+                        color: AppColors.teal,
+                        size: 18,
+                      ),
                     ),
                   ),
                   const Spacer(),
@@ -792,19 +806,23 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                           label: 'Expense',
                           isSelected: _form.type == TransactionType.expense,
                           color: AppColors.coral,
-                          onTap: () => setState(() => _form = _form.copyWith(
-                                type: TransactionType.expense,
-                                selectedCategoryId: 'cat_food_grocery',
-                              )),
+                          onTap: () => setState(
+                            () => _form = _form.copyWith(
+                              type: TransactionType.expense,
+                              selectedCategoryId: 'cat_food_grocery',
+                            ),
+                          ),
                         ),
                         _TypeToggle(
                           label: 'Income',
                           isSelected: _form.type == TransactionType.income,
                           color: AppColors.teal,
-                          onTap: () => setState(() => _form = _form.copyWith(
-                                type: TransactionType.income,
-                                selectedCategoryId: 'cat_income_salary',
-                              )),
+                          onTap: () => setState(
+                            () => _form = _form.copyWith(
+                              type: TransactionType.income,
+                              selectedCategoryId: 'cat_income_salary',
+                            ),
+                          ),
                         ),
                       ],
                     ),
@@ -961,8 +979,8 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                 label: widget.editId != null
                     ? 'Update'
                     : (_form.type == TransactionType.expense
-                        ? 'Save Expense'
-                        : 'Save Income'),
+                          ? 'Save Expense'
+                          : 'Save Income'),
                 onPressed: _form.isValid ? _save : null,
                 isLoading: _form.isSaving,
                 icon: Icons.check_circle_outline,
@@ -976,10 +994,10 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
 
   void _showAddCustomCategorySheet(BuildContext context, bool isDark) {
     final nameCtrl = TextEditingController();
-    String selectedColor =
-        _form.type == TransactionType.expense ? 'coral' : 'teal';
+    String selectedColor = _form.type == TransactionType.expense
+        ? 'coral'
+        : 'teal';
     String? selectedIcon;
-    String? selectedParentId;
 
     const iconChoices = [
       // Food & Dining
@@ -1153,8 +1171,9 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                     children: [
                       Text(
                         'New ${_form.type == TransactionType.expense ? "Expense" : "Income"} Category',
-                        style: theme.textTheme.titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold),
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       IconButton(
                         icon: const Icon(Icons.close, size: 20),
@@ -1178,7 +1197,9 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                         borderSide: BorderSide.none,
                       ),
                       contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 14),
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -1199,10 +1220,10 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                       itemCount: iconChoices.length,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 3,
-                        mainAxisSpacing: 8,
-                        crossAxisSpacing: 8,
-                      ),
+                            crossAxisCount: 3,
+                            mainAxisSpacing: 8,
+                            crossAxisSpacing: 8,
+                          ),
                       itemBuilder: (context, idx) {
                         final item = iconChoices[idx];
                         final isSelected = item.$1 == selectedIcon;
@@ -1214,8 +1235,8 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                               color: isSelected
                                   ? activeThemeColor.withValues(alpha: 0.2)
                                   : (isDark
-                                      ? AppColors.darkSurfaceElevated
-                                      : AppColors.lightSurfaceElevated),
+                                        ? AppColors.darkSurfaceElevated
+                                        : AppColors.lightSurfaceElevated),
                               borderRadius: BorderRadius.circular(10),
                               border: Border.all(
                                 color: isSelected
@@ -1230,8 +1251,8 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                               color: isSelected
                                   ? activeThemeColor
                                   : (isDark
-                                      ? AppColors.darkTextPrimary
-                                      : AppColors.lightTextPrimary),
+                                        ? AppColors.darkTextPrimary
+                                        : AppColors.lightTextPrimary),
                             ),
                           ),
                         );
@@ -1267,8 +1288,11 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                                 : null,
                           ),
                           child: isSelected
-                              ? const Icon(Icons.check,
-                                  color: Colors.white, size: 16)
+                              ? const Icon(
+                                  Icons.check,
+                                  color: Colors.white,
+                                  size: 16,
+                                )
                               : null,
                         ),
                       );
@@ -1286,7 +1310,8 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                         final newCat = Category(
                           id: 'cat_custom_${isExpense ? "exp" : "inc"}_${DateTime.now().millisecondsSinceEpoch}',
                           name: name,
-                          iconKey: selectedIcon ??
+                          iconKey:
+                              selectedIcon ??
                               (isExpense ? 'shopping_bag' : 'banknote'),
                           colorToken: selectedColor,
                           parentId: isExpense ? 'cat_expense' : 'cat_income',
@@ -1299,8 +1324,9 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
 
                         if (mounted) {
                           setState(() {
-                            _form =
-                                _form.copyWith(selectedCategoryId: newCat.id);
+                            _form = _form.copyWith(
+                              selectedCategoryId: newCat.id,
+                            );
                           });
                         }
 
@@ -1314,8 +1340,10 @@ class _AddEditExpenseScreenState extends ConsumerState<AddEditExpenseScreen> {
                           borderRadius: BorderRadius.circular(14),
                         ),
                       ),
-                      child: const Text('Save & Select Category',
-                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      child: const Text(
+                        'Save & Select Category',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ),
                 ],

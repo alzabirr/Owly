@@ -24,7 +24,8 @@ class AppUser {
 
   factory AppUser.fromSupabaseUser(dynamic user) {
     final metadata = user.userMetadata as Map<String, dynamic>? ?? {};
-    final avatar = (metadata['avatar_url'] as String?) ??
+    final avatar =
+        (metadata['avatar_url'] as String?) ??
         (metadata['picture'] as String?) ??
         (metadata['avatar'] as String?);
 

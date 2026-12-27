@@ -1,4 +1,4 @@
-import 'package:isar/isar.dart';
+import 'package:isar_community/isar.dart';
 import 'package:uuid/uuid.dart';
 import 'package:spendra/features/budget/data/models/budget_isar_model.dart';
 import 'package:spendra/features/budget/domain/entities/budget.dart';
@@ -15,13 +15,13 @@ class BudgetRepositoryImpl implements BudgetRepository {
   final _uuid = const Uuid();
 
   Budget _toEntity(BudgetIsarModel m) => Budget(
-        id: m.uuid,
-        amount: m.amount,
-        periodStart: m.periodStart ?? DateTime.now(),
-        categoryId: m.categoryId,
-        periodType: BudgetPeriod.values[m.periodTypeIndex],
-        alertThresholds: List<int>.from(m.alertThresholds),
-      );
+    id: m.uuid,
+    amount: m.amount,
+    periodStart: m.periodStart ?? DateTime.now(),
+    categoryId: m.categoryId,
+    periodType: BudgetPeriod.values[m.periodTypeIndex],
+    alertThresholds: List<int>.from(m.alertThresholds),
+  );
 
   @override
   Stream<Budget?> watchOverallBudget() {
@@ -84,7 +84,9 @@ class BudgetRepositoryImpl implements BudgetRepository {
 
   @override
   Future<Result<void>> saveCategoryBudget(
-      String categoryId, double amount) async {
+    String categoryId,
+    double amount,
+  ) async {
     try {
       final existing = await _isar.budgetIsarModels
           .filter()

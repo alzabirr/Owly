@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendra/core/theme/app_colors.dart';
 
 /// Elevation shadow recipes.
@@ -42,11 +42,11 @@ abstract final class AppShadows {
 
   /// Teal-tinted glow for income elements.
   static List<BoxShadow> get tealGlow => [
-        BoxShadow(
-          color: AppColors.teal.withValues(alpha: 0.25),
-          blurRadius: 16,
-          spreadRadius: 0,
-          offset: const Offset(0, 4),
-        ),
-      ];
+    BoxShadow(
+      color: AppColors.teal.withValues(alpha: 0.25),
+      blurRadius: 16,
+      spreadRadius: 0,
+      offset: const Offset(0, 4),
+    ),
+  ];
 }

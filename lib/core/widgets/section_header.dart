@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:spendra/core/theme/app_colors.dart';
 
 /// A section header with a title and optional trailing "See All" action.
@@ -20,10 +20,7 @@ class SectionHeader extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          title,
-          style: theme.textTheme.headlineSmall,
-        ),
+        Text(title, style: theme.textTheme.headlineSmall),
         if (actionLabel != null && onAction != null)
           GestureDetector(
             onTap: onAction,

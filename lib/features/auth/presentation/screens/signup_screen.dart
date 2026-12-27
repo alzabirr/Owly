@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/core/providers/providers.dart';
@@ -55,19 +55,26 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           error.toLowerCase().contains('confirm') ||
           error.toLowerCase().contains('inbox')) {
         _showVerificationDialog(
-            context, email, Theme.of(context).brightness == Brightness.dark);
+          context,
+          email,
+          Theme.of(context).brightness == Brightness.dark,
+        );
       }
     }
   }
 
   void _showVerificationDialog(
-      BuildContext context, String email, bool isDark) {
+    BuildContext context,
+    String email,
+    bool isDark,
+  ) {
     showDialog(
       context: context,
       barrierDismissible: false,
       builder: (ctx) => AlertDialog(
-        backgroundColor:
-            isDark ? AppColors.darkSurface : AppColors.lightSurface,
+        backgroundColor: isDark
+            ? AppColors.darkSurface
+            : AppColors.lightSurface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: Column(
           children: [
@@ -107,8 +114,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             Text(
               email,
               textAlign: TextAlign.center,
-              style:
-                  const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const SizedBox(height: 12),
             Text(
@@ -135,11 +141,14 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 backgroundColor: AppColors.teal,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14)),
+                  borderRadius: BorderRadius.circular(14),
+                ),
                 padding: const EdgeInsets.symmetric(vertical: 12),
               ),
-              child: const Text('Go to Sign In',
-                  style: TextStyle(fontWeight: FontWeight.bold)),
+              child: const Text(
+                'Go to Sign In',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
             ),
           ),
         ],
@@ -152,8 +161,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final authState = ref.watch(authControllerProvider);
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     return Scaffold(
       appBar: AppBar(
@@ -231,12 +241,19 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.error_outline, color: AppColors.danger, size: 20),
+                          const Icon(
+                            Icons.error_outline,
+                            color: AppColors.danger,
+                            size: 20,
+                          ),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               authState.errorMessage!,
-                              style: const TextStyle(color: AppColors.danger, fontSize: 13),
+                              style: const TextStyle(
+                                color: AppColors.danger,
+                                fontSize: 13,
+                              ),
                             ),
                           ),
                         ],
@@ -340,7 +357,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   // Divider OR
                   Row(
                     children: [
-                      Expanded(child: Divider(color: isDark ? AppColors.darkDivider : AppColors.lightDivider)),
+                      Expanded(
+                        child: Divider(
+                          color: isDark
+                              ? AppColors.darkDivider
+                              : AppColors.lightDivider,
+                        ),
+                      ),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
@@ -352,7 +375,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           ),
                         ),
                       ),
-                      Expanded(child: Divider(color: isDark ? AppColors.darkDivider : AppColors.lightDivider)),
+                      Expanded(
+                        child: Divider(
+                          color: isDark
+                              ? AppColors.darkDivider
+                              : AppColors.lightDivider,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -373,7 +402,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           borderRadius: AppRadii.mdRadius,
                         ),
                         side: BorderSide(
-                          color: isDark ? AppColors.darkDivider : AppColors.lightDivider,
+                          color: isDark
+                              ? AppColors.darkDivider
+                              : AppColors.lightDivider,
                         ),
                       ),
                       child: Row(
@@ -421,7 +452,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: TextStyle(color: textSecondary),
                       ),
                       TextButton(
-                        onPressed: () => context.pushReplacement(RouteNames.login),
+                        onPressed: () =>
+                            context.pushReplacement(RouteNames.login),
                         child: const Text(
                           'Sign In',
                           style: TextStyle(

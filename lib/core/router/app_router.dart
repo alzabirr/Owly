@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:spendra/core/router/route_names.dart';
 import 'package:spendra/features/shell/shell_screen.dart';
@@ -15,48 +15,45 @@ import 'package:spendra/features/auth/presentation/screens/login_screen.dart';
 import 'package:spendra/features/auth/presentation/screens/signup_screen.dart';
 import 'package:spendra/features/profile/presentation/screens/profile_screen.dart';
 
-GoRouter createAppRouter({String initialLocation = RouteNames.dashboard}) =>
-    GoRouter(
-      initialLocation: initialLocation,
-      routes: [
-        GoRoute(
-          path: RouteNames.onboarding,
-          builder: (context, state) => const OnboardingScreen(),
-        ),
-        GoRoute(
-          path: RouteNames.login,
-          builder: (context, state) => const LoginScreen(),
-        ),
-        GoRoute(
-          path: RouteNames.signup,
-          builder: (context, state) => const SignupScreen(),
-        ),
+GoRouter createAppRouter({
+  String initialLocation = RouteNames.dashboard,
+}) => GoRouter(
+  initialLocation: initialLocation,
+  routes: [
+    GoRoute(
+      path: RouteNames.onboarding,
+      builder: (context, state) => const OnboardingScreen(),
+    ),
+    GoRoute(
+      path: RouteNames.login,
+      builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: RouteNames.signup,
+      builder: (context, state) => const SignupScreen(),
+    ),
     ShellRoute(
       builder: (context, state, child) => ShellScreen(child: child),
       routes: [
         GoRoute(
           path: RouteNames.dashboard,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: DashboardScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: DashboardScreen()),
         ),
         GoRoute(
           path: RouteNames.transactions,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: TransactionsScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: TransactionsScreen()),
         ),
         GoRoute(
           path: RouteNames.reports,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: ReportsScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: ReportsScreen()),
         ),
         GoRoute(
           path: RouteNames.profile,
-          pageBuilder: (context, state) => const NoTransitionPage(
-            child: SettingsScreen(),
-          ),
+          pageBuilder: (context, state) =>
+              const NoTransitionPage(child: SettingsScreen()),
         ),
       ],
     ),
@@ -67,15 +64,13 @@ GoRouter createAppRouter({String initialLocation = RouteNames.dashboard}) =>
         child: const AddEditExpenseScreen(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(0, 1),
-              end: Offset.zero,
-            ).animate(
-              CurvedAnimation(
-                parent: animation,
-                curve: Curves.easeOutCubic,
-              ),
-            ),
+            position: Tween<Offset>(begin: const Offset(0, 1), end: Offset.zero)
+                .animate(
+                  CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutCubic,
+                  ),
+                ),
             child: child,
           );
         },
@@ -90,15 +85,16 @@ GoRouter createAppRouter({String initialLocation = RouteNames.dashboard}) =>
           child: AddEditExpenseScreen(editId: id),
           transitionsBuilder: (context, animation, secondaryAnimation, child) {
             return SlideTransition(
-              position: Tween<Offset>(
-                begin: const Offset(0, 1),
-                end: Offset.zero,
-              ).animate(
-                CurvedAnimation(
-                  parent: animation,
-                  curve: Curves.easeOutCubic,
-                ),
-              ),
+              position:
+                  Tween<Offset>(
+                    begin: const Offset(0, 1),
+                    end: Offset.zero,
+                  ).animate(
+                    CurvedAnimation(
+                      parent: animation,
+                      curve: Curves.easeOutCubic,
+                    ),
+                  ),
               child: child,
             );
           },

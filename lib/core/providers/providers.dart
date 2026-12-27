@@ -13,9 +13,6 @@ import 'package:spendra/features/budget/domain/repositories/budget_repository.da
 import 'package:spendra/features/settings/data/repositories/settings_repository_impl.dart';
 import 'package:spendra/features/settings/domain/entities/app_settings.dart';
 import 'package:spendra/features/settings/domain/repositories/settings_repository.dart';
-import 'package:spendra/core/constants/app_constants.dart';
-import 'package:spendra/core/utils/date_utils.dart';
-
 import 'package:spendra/core/sync/supabase_sync_service.dart';
 import 'package:spendra/features/auth/domain/repositories/auth_repository.dart';
 import 'package:spendra/features/auth/data/repositories/auth_repository_impl.dart';
@@ -42,11 +39,9 @@ final authStateStreamProvider = StreamProvider<AppUser?>((ref) {
   return ref.watch(authRepositoryProvider).authStateChanges();
 });
 
-final authControllerProvider =
-    StateNotifierProvider<AuthController, AppAuthState>((ref) {
-  final authRepo = ref.watch(authRepositoryProvider);
-  return AuthController(authRepo, ref);
-});
+final authControllerProvider = NotifierProvider<AuthController, AppAuthState>(
+  AuthController.new,
+);
 
 // ── Repository Providers ─────────────────────────────────────────────────────
 
@@ -81,16 +76,16 @@ final settingsStreamProvider = StreamProvider<AppSettings>((ref) {
 });
 
 final themeModeProvider = Provider<AppThemeMode>((ref) {
-  return ref.watch(settingsStreamProvider).valueOrNull?.themeMode ??
+  return ref.watch(settingsStreamProvider).value?.themeMode ??
       AppThemeMode.system;
 });
 
 final currencyCodeProvider = Provider<String>((ref) {
-  return ref.watch(settingsStreamProvider).valueOrNull?.currencyCode ?? 'USD';
+  return ref.watch(settingsStreamProvider).value?.currencyCode ?? 'USD';
 });
 
 final localeProvider = Provider<String>((ref) {
-  return ref.watch(settingsStreamProvider).valueOrNull?.locale ?? 'en_US';
+  return ref.watch(settingsStreamProvider).value?.locale ?? 'en_US';
 });
 
 // ── Category Providers ───────────────────────────────────────────────────────
@@ -115,7 +110,9 @@ final currentMonthExpensesProvider = StreamProvider<List<Expense>>((ref) {
     data: (all) {
       final now = DateTime.now();
       return Stream.value(
-        all.where((e) => e.date.year == now.year && e.date.month == now.month).toList(),
+        all
+            .where((e) => e.date.year == now.year && e.date.month == now.month)
+            .toList(),
       );
     },
     loading: () => const Stream.empty(),
@@ -159,8 +156,8 @@ class DashboardSummary {
 }
 
 final dashboardSummaryProvider = Provider<DashboardSummary>((ref) {
-  final all = ref.watch(allExpensesStreamProvider).valueOrNull ?? [];
-  final budget = ref.watch(overallBudgetProvider).valueOrNull;
+  final all = ref.watch(allExpensesStreamProvider).value ?? [];
+  final budget = ref.watch(overallBudgetProvider).value;
 
   final allIncome = all
       .where((e) => e.isIncome)

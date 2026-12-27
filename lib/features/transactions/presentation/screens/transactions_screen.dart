@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -21,11 +21,11 @@ enum TransactionPeriod { all, thisMonth, thisWeek, today }
 
 extension TransactionPeriodLabel on TransactionPeriod {
   String get label => switch (this) {
-        TransactionPeriod.all => 'All Time',
-        TransactionPeriod.thisMonth => 'This Month',
-        TransactionPeriod.thisWeek => 'This Week',
-        TransactionPeriod.today => 'Today',
-      };
+    TransactionPeriod.all => 'All Time',
+    TransactionPeriod.thisMonth => 'This Month',
+    TransactionPeriod.thisWeek => 'This Week',
+    TransactionPeriod.today => 'Today',
+  };
 }
 
 class _FilterState {
@@ -84,19 +84,13 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
     // Period filter
     switch (_filter.period) {
       case TransactionPeriod.today:
-        result = result
-            .where((e) => AppDateUtils.isToday(e.date))
-            .toList();
+        result = result.where((e) => AppDateUtils.isToday(e.date)).toList();
       case TransactionPeriod.thisWeek:
         final start = AppDateUtils.startOfWeek;
-        result = result
-            .where((e) => !e.date.isBefore(start))
-            .toList();
+        result = result.where((e) => !e.date.isBefore(start)).toList();
       case TransactionPeriod.thisMonth:
         final start = AppDateUtils.startOfMonth;
-        result = result
-            .where((e) => !e.date.isBefore(start))
-            .toList();
+        result = result.where((e) => !e.date.isBefore(start)).toList();
       case TransactionPeriod.all:
         break;
     }
@@ -108,18 +102,18 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
 
     // Category filter
     if (_filter.categoryId != null) {
-      result = result
-          .where((e) => e.categoryId == _filter.categoryId)
-          .toList();
+      result = result.where((e) => e.categoryId == _filter.categoryId).toList();
     }
 
     // Search
     if (_filter.searchQuery.isNotEmpty) {
       final q = _filter.searchQuery.toLowerCase();
       result = result
-          .where((e) =>
-              e.title.toLowerCase().contains(q) ||
-              (e.merchant?.toLowerCase().contains(q) ?? false))
+          .where(
+            (e) =>
+                e.title.toLowerCase().contains(q) ||
+                (e.merchant?.toLowerCase().contains(q) ?? false),
+          )
           .toList();
     }
 
@@ -130,10 +124,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final allExpenses =
-        ref.watch(allExpensesStreamProvider).valueOrNull ?? [];
-    final categories =
-        ref.watch(categoriesStreamProvider).valueOrNull ?? [];
+    final allExpenses = ref.watch(allExpensesStreamProvider).value ?? [];
+    final categories = ref.watch(categoriesStreamProvider).value ?? [];
     final currency = ref.watch(currencyCodeProvider);
     final symbol = CurrencyFormatter.symbol(currency);
 
@@ -188,8 +180,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                             controller: _searchController,
                             autofocus: true,
                             onChanged: (v) => setState(
-                                () => _filter =
-                                    _filter.copyWith(searchQuery: v)),
+                              () => _filter = _filter.copyWith(searchQuery: v),
+                            ),
                             decoration: const InputDecoration(
                               hintText: 'Search transactions...',
                               border: InputBorder.none,
@@ -206,25 +198,28 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                   const SizedBox(width: AppSpacing.md),
                   // Filter button with active dot/tint
                   GestureDetector(
-                    onTap: () => _showFilterSheet(context, categories, allExpenses),
+                    onTap: () =>
+                        _showFilterSheet(context, categories, allExpenses),
                     child: Container(
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: (_filter.categoryId != null || _filter.type != null)
+                        color:
+                            (_filter.categoryId != null || _filter.type != null)
                             ? AppColors.coral.withValues(alpha: 0.15)
                             : (isDark
-                                ? AppColors.darkSurface
-                                : AppColors.lightSurface),
+                                  ? AppColors.darkSurface
+                                  : AppColors.lightSurface),
                         borderRadius: AppRadii.mdRadius,
                       ),
                       child: Icon(
                         Icons.tune,
-                        color: (_filter.categoryId != null || _filter.type != null)
+                        color:
+                            (_filter.categoryId != null || _filter.type != null)
                             ? AppColors.coral
                             : (isDark
-                                ? AppColors.darkTextPrimary
-                                : AppColors.lightTextPrimary),
+                                  ? AppColors.darkTextPrimary
+                                  : AppColors.lightTextPrimary),
                       ),
                     ),
                   ),
@@ -259,8 +254,9 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                       textColor: isDark
                           ? Colors.white
                           : AppColors.lightTextPrimary,
-                      onTap: () => setState(() =>
-                          _filter = _filter.copyWith(clearType: true)),
+                      onTap: () => setState(
+                        () => _filter = _filter.copyWith(clearType: true),
+                      ),
                     ),
                     const SizedBox(width: 4),
                     _buildTypeTab(
@@ -268,8 +264,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                       isSelected: _filter.type == TransactionType.expense,
                       activeColor: AppColors.coral.withValues(alpha: 0.18),
                       textColor: AppColors.coral,
-                      onTap: () => setState(() =>
-                          _filter = _filter.copyWith(type: TransactionType.expense)),
+                      onTap: () => setState(
+                        () => _filter = _filter.copyWith(
+                          type: TransactionType.expense,
+                        ),
+                      ),
                     ),
                     const SizedBox(width: 4),
                     _buildTypeTab(
@@ -277,8 +276,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                       isSelected: _filter.type == TransactionType.income,
                       activeColor: AppColors.teal.withValues(alpha: 0.18),
                       textColor: AppColors.teal,
-                      onTap: () => setState(() =>
-                          _filter = _filter.copyWith(type: TransactionType.income)),
+                      onTap: () => setState(
+                        () => _filter = _filter.copyWith(
+                          type: TransactionType.income,
+                        ),
+                      ),
                     ),
                   ],
                 ),
@@ -290,7 +292,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
               height: 48,
               child: ListView(
                 padding: const EdgeInsets.fromLTRB(
-                    AppSpacing.base, AppSpacing.sm, AppSpacing.base, 0),
+                  AppSpacing.base,
+                  AppSpacing.sm,
+                  AppSpacing.base,
+                  0,
+                ),
                 scrollDirection: Axis.horizontal,
                 children: TransactionPeriod.values.map((p) {
                   final isSelected = _filter.period == p;
@@ -311,8 +317,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                           color: isSelected
                               ? AppColors.coral.withValues(alpha: 0.12)
                               : (isDark
-                                  ? AppColors.darkSurface
-                                  : AppColors.lightSurface),
+                                    ? AppColors.darkSurface
+                                    : AppColors.lightSurface),
                           borderRadius: AppRadii.pillRadius,
                           border: Border.all(
                             color: isSelected
@@ -339,8 +345,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                                 color: isSelected
                                     ? AppColors.coral
                                     : (isDark
-                                        ? AppColors.darkTextSecondary
-                                        : AppColors.lightTextSecondary),
+                                          ? AppColors.darkTextSecondary
+                                          : AppColors.lightTextSecondary),
                                 fontWeight: isSelected
                                     ? FontWeight.w700
                                     : FontWeight.w500,
@@ -377,14 +383,17 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                         final items = entry.value;
                         return [
                           _DateGroupHeader(date: date),
-                          ...items.map((e) => _TransactionTile(
-                                expense: e,
-                                symbol: symbol,
-                                categories: categories,
-                                onDelete: () => _delete(e),
-                                onEdit: () => context.push(
-                                    RouteNames.editExpensePath(e.id)),
-                              )),
+                          ...items.map(
+                            (e) => _TransactionTile(
+                              expense: e,
+                              symbol: symbol,
+                              categories: categories,
+                              onDelete: () => _delete(e),
+                              onEdit: () => context.push(
+                                RouteNames.editExpensePath(e.id),
+                              ),
+                            ),
+                          ),
                         ];
                       }).toList(),
                     ),
@@ -423,8 +432,8 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                 color: isSelected
                     ? textColor
                     : (isDark
-                        ? AppColors.darkTextSecondary
-                        : AppColors.lightTextSecondary),
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary),
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 12.5,
               ),
@@ -539,7 +548,8 @@ class _TransactionTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final Category? cat = _allComprehensiveCategories
+    final Category? cat =
+        _allComprehensiveCategories
             .where((c) => c.id == expense.categoryId)
             .firstOrNull ??
         (categories.isEmpty
@@ -596,14 +606,21 @@ class _TransactionTile extends StatelessWidget {
                   Expanded(
                     child: Builder(
                       builder: (context) {
-                        final String catName = cat?.name ?? (expense.isExpense ? 'Expense' : 'Income');
-                        final bool isTitleSame = expense.title.trim().toLowerCase() == catName.trim().toLowerCase();
+                        final String catName =
+                            cat?.name ??
+                            (expense.isExpense ? 'Expense' : 'Income');
+                        final bool isTitleSame =
+                            expense.title.trim().toLowerCase() ==
+                            catName.trim().toLowerCase();
 
                         String subtitleText;
                         if (!isTitleSame) {
-                          subtitleText = '$catName • ${expense.isExpense ? 'Expense' : 'Income'}';
-                        } else if (expense.merchant != null && expense.merchant!.trim().isNotEmpty) {
-                          subtitleText = '${expense.merchant!.trim()} • ${expense.isExpense ? 'Expense' : 'Income'}';
+                          subtitleText =
+                              '$catName • ${expense.isExpense ? 'Expense' : 'Income'}';
+                        } else if (expense.merchant != null &&
+                            expense.merchant!.trim().isNotEmpty) {
+                          subtitleText =
+                              '${expense.merchant!.trim()} • ${expense.isExpense ? 'Expense' : 'Income'}';
                         } else {
                           subtitleText = AppDateUtils.formatTime(expense.date);
                         }
@@ -642,8 +659,13 @@ class _TransactionTile extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 Row(
                   children: [
-                    Icon(Icons.attach_file, size: 14,
-                        color: isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary),
+                    Icon(
+                      Icons.attach_file,
+                      size: 14,
+                      color: isDark
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary,
+                    ),
                     const SizedBox(width: AppSpacing.xs),
                     Expanded(
                       child: Text(
@@ -813,12 +835,7 @@ const _allComprehensiveCategories = [
     iconKey: 'family',
     colorToken: 'teal',
   ),
-  Category(
-    id: 'cat_pets',
-    name: 'Pets',
-    iconKey: 'pets',
-    colorToken: 'amber',
-  ),
+  Category(id: 'cat_pets', name: 'Pets', iconKey: 'pets', colorToken: 'amber'),
   Category(
     id: 'cat_savings_deposit',
     name: 'Savings',
@@ -1037,8 +1054,9 @@ class _FilterSheetState extends State<_FilterSheet> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
 
     // Filter relevant expenses based on currently chosen type in the sheet
     final filteredExpenses = _selectedType == null
@@ -1059,27 +1077,32 @@ class _FilterSheetState extends State<_FilterSheet> {
     }
 
     final userCategories = usedCategoryIds
-        .map((id) =>
-            categoryMap[id] ??
-            Category(
-              id: id,
-              name: id.replaceFirst('cat_', '').replaceAll('_', ' ').toUpperCase(),
-              iconKey: 'more_horizontal',
-              colorToken: 'coral',
-            ))
+        .map(
+          (id) =>
+              categoryMap[id] ??
+              Category(
+                id: id,
+                name: id
+                    .replaceFirst('cat_', '')
+                    .replaceAll('_', ' ')
+                    .toUpperCase(),
+                iconKey: 'more_horizontal',
+                colorToken: 'coral',
+              ),
+        )
         .toList();
 
     final allCats = userCategories.isNotEmpty
         ? userCategories
         : (_selectedType == TransactionType.income
-            ? _allComprehensiveCategories
-                .where((c) => c.id.startsWith('cat_income'))
-                .toList()
-            : (_selectedType == TransactionType.expense
-                ? _allComprehensiveCategories
-                    .where((c) => !c.id.startsWith('cat_income'))
+              ? _allComprehensiveCategories
+                    .where((c) => c.id.startsWith('cat_income'))
                     .toList()
-                : _allComprehensiveCategories));
+              : (_selectedType == TransactionType.expense
+                    ? _allComprehensiveCategories
+                          .where((c) => !c.id.startsWith('cat_income'))
+                          .toList()
+                    : _allComprehensiveCategories));
 
     return Container(
       decoration: BoxDecoration(
@@ -1116,8 +1139,9 @@ class _FilterSheetState extends State<_FilterSheet> {
                 children: [
                   Text(
                     'Filter by Category',
-                    style: theme.textTheme.titleLarge
-                        ?.copyWith(fontWeight: FontWeight.bold),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
                   ),
                   if (_selectedCategory != null || _selectedType != null)
                     GestureDetector(
@@ -1231,15 +1255,15 @@ class _FilterSheetState extends State<_FilterSheet> {
                             color: _selectedCategory == null
                                 ? AppColors.coral.withValues(alpha: 0.15)
                                 : (isDark
-                                    ? Colors.white.withValues(alpha: 0.05)
-                                    : Colors.black.withValues(alpha: 0.04)),
+                                      ? Colors.white.withValues(alpha: 0.05)
+                                      : Colors.black.withValues(alpha: 0.04)),
                             borderRadius: AppRadii.pillRadius,
                             border: Border.all(
                               color: _selectedCategory == null
                                   ? AppColors.coral
                                   : (isDark
-                                      ? AppColors.darkDivider
-                                      : AppColors.lightDivider),
+                                        ? AppColors.darkDivider
+                                        : AppColors.lightDivider),
                             ),
                           ),
                           child: Text(
@@ -1253,11 +1277,14 @@ class _FilterSheetState extends State<_FilterSheet> {
                           ),
                         ),
                       ),
-                      ...allCats.map((cat) => CategoryChip(
-                            category: cat,
-                            isSelected: _selectedCategory == cat.id,
-                            onTap: () => setState(() => _selectedCategory = cat.id),
-                          )),
+                      ...allCats.map(
+                        (cat) => CategoryChip(
+                          category: cat,
+                          isSelected: _selectedCategory == cat.id,
+                          onTap: () =>
+                              setState(() => _selectedCategory = cat.id),
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -1281,10 +1308,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                   ),
                   child: const Text(
                     'Apply Filter',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                   ),
                 ),
               ),
@@ -1323,8 +1347,8 @@ class _FilterSheetState extends State<_FilterSheet> {
                 color: isSelected
                     ? textColor
                     : (isDark
-                        ? AppColors.darkTextSecondary
-                        : AppColors.lightTextSecondary),
+                          ? AppColors.darkTextSecondary
+                          : AppColors.lightTextSecondary),
                 fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                 fontSize: 12.5,
               ),

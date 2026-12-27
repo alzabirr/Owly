@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.LibraryExtension
+
 allprojects {
     repositories {
         google()
@@ -20,13 +22,12 @@ subprojects {
 }
 
 subprojects {
-    if (project.name != "app") {
-        afterEvaluate {
-            val android = extensions.findByType(com.android.build.gradle.BaseExtension::class.java)
-            if (android != null) {
-                android.compileSdkVersion(36)
-                if (android.namespace == null) {
-                    android.namespace = "dev.isar.${name.replace("-", "_")}"
+    if (name != "app") {
+        pluginManager.withPlugin("com.android.library") {
+            extensions.configure<LibraryExtension> {
+                compileSdk = 37
+                if (namespace == null) {
+                    namespace = "dev.isar.${project.name.replace("-", "_")}"
                 }
             }
         }

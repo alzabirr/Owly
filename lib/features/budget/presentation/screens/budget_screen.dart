@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:spendra/core/providers/providers.dart';
 import 'package:spendra/core/theme/app_colors.dart';
@@ -25,7 +25,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      final currentBudget = ref.read(overallBudgetProvider).valueOrNull;
+      final currentBudget = ref.read(overallBudgetProvider).value;
       if (currentBudget != null && currentBudget.amount > 0) {
         _amountController.text = currentBudget.amount.toStringAsFixed(0);
       }
@@ -50,7 +50,9 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
       return;
     }
     setState(() => _isSaving = true);
-    final result = await ref.read(budgetRepositoryProvider).saveOverallBudget(amount);
+    final result = await ref
+        .read(budgetRepositoryProvider)
+        .saveOverallBudget(amount);
     setState(() => _isSaving = false);
     if (mounted) {
       result.when(
@@ -79,17 +81,17 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
     final surface = isDark ? AppColors.darkSurface : AppColors.lightSurface;
-    final textSecondary =
-        isDark ? AppColors.darkTextSecondary : AppColors.lightTextSecondary;
-    final budget = ref.watch(overallBudgetProvider).valueOrNull;
-    final expenses =
-        ref.watch(currentMonthExpensesProvider).valueOrNull ?? [];
+    final textSecondary = isDark
+        ? AppColors.darkTextSecondary
+        : AppColors.lightTextSecondary;
+    final budget = ref.watch(overallBudgetProvider).value;
+    final expenses = ref.watch(currentMonthExpensesProvider).value ?? [];
     final currency = ref.watch(currencyCodeProvider);
     final symbol = CurrencyFormatter.symbol(currency);
 
     // Keep controller synced if user hasn't typed anything yet
     ref.listen(overallBudgetProvider, (prev, next) {
-      final b = next.valueOrNull;
+      final b = next.value;
       if (b != null && _amountController.text.isEmpty) {
         _amountController.text = b.amount.toStringAsFixed(0);
       }
@@ -99,7 +101,9 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
         .where((e) => e.isExpense)
         .fold(0.0, (s, e) => s + e.amount);
     final budgetAmount = budget?.amount ?? 0.0;
-    final progress = budgetAmount > 0 ? (spent / budgetAmount).clamp(0.0, 1.0) : 0.0;
+    final progress = budgetAmount > 0
+        ? (spent / budgetAmount).clamp(0.0, 1.0)
+        : 0.0;
 
     final Color progressColor;
     if (progress >= 1.0) {
@@ -134,8 +138,9 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                         Text('This Month', style: theme.textTheme.titleMedium),
                         Text(
                           '${(progress * 100).toInt()}% used',
-                          style: theme.textTheme.bodySmall
-                              ?.copyWith(color: textSecondary),
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: textSecondary,
+                          ),
                         ),
                       ],
                     ),
@@ -144,13 +149,15 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                       children: [
                         Text(
                           '$symbol ${CurrencyFormatter.formatAmount(spent)}',
-                          style: theme.textTheme.headlineMedium
-                              ?.copyWith(color: AppColors.coral),
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            color: AppColors.coral,
+                          ),
                         ),
                         Text(
                           ' / $symbol ${CurrencyFormatter.formatAmount(budgetAmount)}',
-                          style: theme.textTheme.headlineMedium
-                              ?.copyWith(color: textSecondary),
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            color: textSecondary,
+                          ),
                         ),
                       ],
                     ),
@@ -167,8 +174,9 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
                           backgroundColor: isDark
                               ? AppColors.darkSurfaceElevated
                               : AppColors.lightSurfaceElevated,
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(progressColor),
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            progressColor,
+                          ),
                         ),
                       ),
                     ),
@@ -194,8 +202,9 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
 
             TextField(
               controller: _amountController,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               decoration: InputDecoration(
                 hintText: 'Enter budget amount',
                 prefixText: '$symbol ',
@@ -220,8 +229,7 @@ class _BudgetScreenState extends ConsumerState<BudgetScreen> {
               const EmptyState(
                 icon: Icons.savings_outlined,
                 title: 'No budget set',
-                subtitle:
-                    'Set a monthly budget to track your spending progress on the Dashboard.',
+                subtitle: 'Set a monthly budget to track your spending progress on the Dashboard.',
               ),
             ],
           ],

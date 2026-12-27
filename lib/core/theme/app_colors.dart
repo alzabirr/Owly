@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Design token — all colors in the Owly design system.
 /// Never use hex literals in widget code; always reference these tokens.
