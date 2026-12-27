@@ -1,4 +1,6 @@
 import com.android.build.api.dsl.LibraryExtension
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 allprojects {
     repositories {
@@ -22,12 +24,19 @@ subprojects {
 }
 
 subprojects {
-    if (name != "app") {
-        pluginManager.withPlugin("com.android.library") {
-            extensions.configure<LibraryExtension> {
+    val subproject = this
+    if (subproject.name != "app") {
+        subproject.pluginManager.withPlugin("com.android.library") {
+            if (subproject.name == "file_picker") {
+                subproject.pluginManager.apply("org.jetbrains.kotlin.android")
+                subproject.tasks.withType<KotlinCompile>().configureEach {
+                    compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
+                }
+            }
+            subproject.extensions.configure<LibraryExtension> {
                 compileSdk = 37
                 if (namespace == null) {
-                    namespace = "dev.isar.${project.name.replace("-", "_")}"
+                    namespace = "dev.isar.${subproject.name.replace("-", "_")}"
                 }
             }
         }
